@@ -883,19 +883,6 @@ button { font: inherit; color: inherit; }
   transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
 .input::placeholder { color: var(--ink-3); }
-.field__fixed {
-  min-height: 46px;
-  display: flex;
-  align-items: center;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--card-2);
-  color: var(--ink);
-  font-size: 14.5px;
-  font-weight: 600;
-}
-
 .input:focus {
   outline: none;
   border-color: var(--accent);

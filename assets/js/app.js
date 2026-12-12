@@ -604,6 +604,7 @@
   }
 
   function renderForm() {
+    fillSelect($("#subjectSelect"), t("booking.subjects"), book.values.subject);
     fillSelect($("#levelSelect"), t("booking.levels"), book.values.level);
     var n = $("#studentName");
     var p = $("#studentPhone");
@@ -617,6 +618,7 @@
     book.values.name = $("#studentName").value.trim();
     book.values.phone = $("#studentPhone").value.trim();
     book.values.note = $("#studentNote").value.trim();
+    book.values.subject = $("#subjectSelect").selectedIndex;
     book.values.level = $("#levelSelect").selectedIndex;
   }
 
@@ -628,7 +630,7 @@
     var list = $("#demoSummary");
     if (!list || !book.values.name) return;
     var rows = [
-      [t("booking.subjectLabel"), t("booking.subjects")[0]],
+      [t("booking.subjectLabel"), t("booking.subjects")[book.values.subject || 0]],
       [t("booking.levelLabel"), t("booking.levels")[book.values.level || 0]],
       [t("booking.nameLabel"), book.values.name],
       [t("booking.phoneLabel"), book.values.phone]
@@ -645,7 +647,7 @@
 
   function bookingMessage() {
     var lines = [t("booking.waIntro")];
-    lines.push(t("booking.subjectLabel") + ": " + t("booking.subjects")[0]);
+    lines.push(t("booking.subjectLabel") + ": " + t("booking.subjects")[book.values.subject || 0]);
     lines.push(t("booking.levelLabel") + ": " + t("booking.levels")[book.values.level || 0]);
     lines.push(t("booking.nameLabel") + ": " + book.values.name);
     lines.push(t("booking.phoneLabel") + ": " + book.values.phone);
