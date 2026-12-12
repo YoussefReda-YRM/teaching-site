@@ -244,9 +244,9 @@ window.SITE = {
       lead: "أي سؤال عن المستوى أو المواعيد أو طريقة الشغل، ابعتهولي وأنا برد.",
       rows: [
         { label: "واتساب", value: "01143974468", wa: true },
-        { label: "إيميل", value: "(بيتحدد قبل النشر)" }
+        { label: "إيميل", value: "youssef.reda.mohamed155@gmail.com", mail: true }
       ],
-      note: "الرقم اللي فوق هو واتساب المهندس يوسف، وبيوصله عليه أي حجز أو استفسار. الإيميل لسه بيتحدد.",
+      note: "الحجز والاستفسارات على واتساب أو الإيميل، والاتنين بيوصلوا للمهندس يوسف مباشرة.",
       copy: "انسخ",
       copied: "اتنسخ",
       copyAria: "انسخ رقم الواتساب",
@@ -506,9 +506,9 @@ window.SITE = {
       lead: "Anything about the level, the times or how the sessions run, send it and I'll answer.",
       rows: [
         { label: "WhatsApp", value: "01143974468", wa: true },
-        { label: "Email", value: "(set before launch)" }
+        { label: "Email", value: "youssef.reda.mohamed155@gmail.com", mail: true }
       ],
-      note: "The number above is Youssef's WhatsApp, and any booking or question goes straight to him there. The email is still to be set.",
+      note: "Bookings and questions go to WhatsApp or email, and both reach Youssef directly.",
       copy: "Copy",
       copied: "Copied",
       copyAria: "Copy the WhatsApp number",

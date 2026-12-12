@@ -252,19 +252,23 @@
     var ul = $("#contactRows");
     ul.innerHTML = "";
     t("contact.rows").forEach(function (r) {
-      var li = el("li");
+      var li = el("li", r.mail ? "is-stack" : null);
       li.appendChild(el("span", null, esc(r.label)));
       var right = el("div", "contact__val");
-      if (r.wa) {
-        var a = el("a", "contact__wa", esc(r.value));
-        a.href = waStatic();
-        a.target = "_blank";
-        a.rel = "noopener";
+      if (r.wa || r.mail) {
+        var a = el("a", "contact__wa" + (r.mail ? " contact__wa--mail" : ""), esc(r.value));
+        if (r.mail) {
+          a.href = "mailto:" + r.value;
+        } else {
+          a.href = waStatic();
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
         a.setAttribute("dir", "ltr");
         right.appendChild(a);
         var btn = el("button", "contact__copybtn", esc(t("contact.copy")));
         btn.type = "button";
-        btn.setAttribute("aria-label", t("contact.copyAria"));
+        btn.setAttribute("aria-label", t("contact.copy") + " " + r.label);
         btn.addEventListener("click", function () {
           copyText(r.value, function () {
             btn.textContent = t("contact.copied");

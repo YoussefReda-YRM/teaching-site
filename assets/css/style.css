@@ -1123,6 +1123,10 @@ button { font: inherit; color: inherit; }
   padding-bottom: 1px;
 }
 .contact__wa:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.contact__wa--mail { font-size: 13px; font-weight: 500; word-break: break-all; line-height: 1.5; }
+.contact__rows li { flex-wrap: wrap; }
+.contact__rows li.is-stack { flex-direction: column; align-items: stretch; gap: 7px; }
+.contact__rows li.is-stack .contact__val { justify-content: flex-start; }
 .contact__copybtn {
   font: inherit;
   font-size: 11.5px;
