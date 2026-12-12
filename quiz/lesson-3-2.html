@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>طرق اتصال تطبيقات الويب · اختبار الدرس 3-2</title>
+<meta name="description" content="اختبار قصير على درس طرق اتصال تطبيقات الويب: 40 سؤال اختيار من متعدد بتصحيح فوري." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/fonts/fonts.css" />
+<style>
+:root{--bg:#FDFCFB;--bg-tint:#FBF5EF;--ink:#1A1714;--ink-2:#666158;--ink-3:#8A8378;--line:rgba(26,23,20,.11);--card:#FFFFFF;--accent:#D66016;--accent-dark:#B44E0E;--accent-soft:rgba(214,96,22,.08);--ok:#1E7A46;--ok-soft:rgba(30,122,70,.10);--bad:#C0342B;--bad-soft:rgba(192,52,43,.09);--teal:#0E7268;--r-md:10px;--r-lg:14px;--pill:999px;--shadow-sm:0 1px 2px rgba(26,23,20,.05),0 2px 8px rgba(26,23,20,.04)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.85;direction:rtl}
+a{color:inherit}
+.qz-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(253,252,251,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.qz-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:var(--pill);background:var(--ink);color:#fff}
+.qz-code{font-size:12.5px;font-weight:700;color:var(--teal);background:rgba(14,114,104,.09);border-radius:var(--pill);padding:4px 10px}
+.qz-score{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.qz-sound{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:var(--pill);padding:7px 11px;cursor:pointer}
+.qz-sound[aria-pressed="false"]{color:var(--ink-3);border-style:dashed}
+.qz-wrap{max-width:680px;margin:0 auto;padding:18px 14px 56px}
+.qz-kicker{font-size:12px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{font-size:22px;font-weight:700;line-height:1.55;margin:0 0 6px}
+.qz-sub{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.qz-prog{height:6px;background:rgba(26,23,20,.08);border-radius:var(--pill);overflow:hidden;margin:0 0 18px}
+.qz-prog__fill{height:100%;width:0;background:var(--accent);border-radius:var(--pill);transition:width .25s ease}
+.qz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px 14px 18px}
+.qz-num{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 10px}
+.qz-num b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px}
+.qz-q{font-size:17px;font-weight:600;line-height:1.75;margin:0 0 14px}
+.qz-opts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.qz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.qz-opt:active{transform:translateY(1px)}
+.qz-opt__l{flex:0 0 auto;font-weight:700;color:var(--ink-3);min-width:18px}
+.qz-opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qz-opt.is-ok .qz-opt__l{color:var(--ok)}
+.qz-opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.qz-opt.is-bad .qz-opt__l{color:var(--bad)}
+.qz-opt:disabled{cursor:default;opacity:1}
+.qz-fb{display:none;margin:14px 0 0;font-size:14.5px;font-weight:700}
+.qz-fb.on{display:block}
+.qz-fb.ok{color:var(--ok)}
+.qz-fb.bad{color:var(--bad)}
+.qz-next{display:none;width:100%;margin:14px 0 0;font-family:inherit;font-size:15.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:var(--pill);padding:13px 18px;cursor:pointer}
+.qz-next.on{display:block}
+.qz-next:active{background:var(--accent-dark)}
+.qz-end{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:22px 16px;text-align:center}
+.qz-end.on{display:block}
+.qz-end__k{font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.qz-end__big{font-size:44px;font-weight:700;line-height:1.2;margin:0}
+.qz-end__of{font-size:14px;color:var(--ink-2);margin:4px 0 10px}
+.qz-end__msg{font-size:15px;margin:0 0 16px}
+.qz-end__btns{display:grid;gap:9px}
+.qz-btn{display:block;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;text-align:center;border-radius:var(--pill);padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.qz-btn--ghost{background:transparent;color:var(--ink)}
+.qz-nav{display:flex;gap:8px;justify-content:space-between;margin:22px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.qz-nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.qz-foot{margin:18px 0 0;font-size:12px;color:var(--ink-3);text-align:center}
+@media (min-width:700px){h1{font-size:26px}.qz-q{font-size:18px}.qz-card{padding:22px 20px 24px}}
+</style>
+</head>
+<body>
+<header class="qz-bar">
+  <a class="qz-back" href="../index.html#quiz">الموقع</a>
+  <span class="qz-code">3-2</span>
+  <span class="qz-score" id="score"></span>
+  <button class="qz-sound" id="soundBtn" type="button" aria-pressed="true">الصوت شغال</button>
+</header>
+<main class="qz-wrap">
+  <p class="qz-kicker">بنك الأسئلة · الصف الثاني الثانوي</p>
+  <h1>طرق اتصال تطبيقات الويب</h1>
+  <p class="qz-sub">40 سؤال اختيار من متعدد · تصحيح فوري</p>
+  <div class="qz-prog" role="progressbar" aria-label="تقدم الاختبار"><div class="qz-prog__fill" id="progFill"></div></div>
+
+  <section class="qz-card" id="card">
+    <p class="qz-num" id="qNum"></p>
+    <p class="qz-q" id="qText"></p>
+    <ul class="qz-opts" id="qOpts"></ul>
+    <p class="qz-fb" id="qFb" aria-live="polite"></p>
+    <button class="qz-next" id="qNext" type="button">السؤال التالي</button>
+  </section>
+
+  <section class="qz-end" id="end" aria-live="polite">
+    <p class="qz-end__k">نتيجتك في الدرس</p>
+    <p class="qz-end__big" id="endBig">0</p>
+    <p class="qz-end__of">من 40 سؤال</p>
+    <p class="qz-end__msg" id="endMsg"></p>
+    <div class="qz-end__btns">
+      <button class="qz-btn" id="retry" type="button">جرّب تاني</button>
+      <a class="qz-btn qz-btn--ghost" href="../index.html#quiz">اختبار درس تاني</a>
+    </div>
+  </section>
+
+  <nav class="qz-nav"><a href="lesson-3-1.html">→ الدرس السابق: البنية العامة لتطبيقات الويب</a><a href="lesson-3-3.html">الدرس اللي بعده: أساسيات تقنية الواجهة الأمامية ←</a></nav>
+  <p class="qz-foot">يوسف رضا · مهندس برمجة وذكاء اصطناعي</p>
+</main>
+<script>window.QZ={"lesson": "3-2", "title": "طرق اتصال تطبيقات الويب", "items": [{"q": "العميل في تطبيقات الويب هو:", "o": ["الخادم الذي يعالج الطلبات", "البرنامج أو الجهاز الذي يرسل الطلبات", "قاعدة البيانات", "بروتوكول الاتصال"], "a": 1}, {"q": "عند إرسال بيانات تسجيل الدخول يُفضّل استخدام:", "o": ["GET", "POST", "200", "404"], "a": 1}, {"q": "رمز الحالة 200 يعني:", "o": ["خطأ داخلي في الخادم", "نجاح الطلب", "المورد غير موجود", "طلب غير مصرح به"], "a": 1}, {"q": "رمز الحالة 404 يشير إلى:", "o": ["نجاح الطلب", "خطأ داخلي في الخادم", "المورد غير موجود", "الاتصال آمن"], "a": 2}, {"q": "الفرق الأساسي بين HTTP وHTTPS هو:", "o": ["HTTPS يستخدم تشفير TLS", "HTTP أسرع دائمًا", "HTTPS لا يدعم POST", "HTTP يستخدم JSON"], "a": 0}, {"q": "صيغة JSON تُستخدم في:", "o": ["تصميم واجهة المستخدم", "تبادل البيانات المهيكلة", "تشفير الاتصال", "تحديد رمز الحالة"], "a": 1}, {"q": "API هو:", "o": ["قاعدة بيانات", "مجموعة قواعد للتواصل بين البرامج", "بروتوكول آمن", "صيغة بيانات"], "a": 1}, {"q": "عند عرض نتائج البحث من الخادم يُستخدم عادة:", "o": ["POST", "GET", "500", "HTTPS"], "a": 1}, {"q": "أي من التالي يمثل دور العميل (Client) في تطبيق ويب؟", "o": ["معالجة الطلبات على الخادم", "إرسال الطلبات للحصول على البيانات", "تخزين البيانات في قاعدة البيانات", "تحديد الجمهور المستهدف للمنشورات"], "a": 1}, {"q": "أي من التالي يُستخدم عادة لطلب مورد أو بيانات من الخادم؟", "o": ["POST", "GET", "API", "JSON"], "a": 1}, {"q": "أي من التالي يُعتبر صيغة شائعة لتبادل البيانات بين التطبيقات؟", "o": ["HTML", "JSON", "CSS", "SQL"], "a": 1}, {"q": "رمز الحالة 404 يعني:", "o": ["نجاح الطلب", "خطأ داخلي في الخادم", "المورد المطلوب غير موجود", "الطلب لم يُرسل"], "a": 2}, {"q": "أي من رموز الحالة التالية يُشير إلى نجاح الطلب؟", "o": ["200", "404", "500", "302"], "a": 0}, {"q": "أي من التالي يُستخدم عادة لإرسال بيانات النموذج إلى الخادم؟", "o": ["GET", "POST", "API", "JSON"], "a": 1}, {"q": "ما الواجهة التي تسمح للتطبيقات بالتواصل وتبادل البيانات؟", "o": ["HTML", "API", "CSS", "SQL"], "a": 1}, {"q": "اختر ما يُعتبر مثالًا على صيغة بيانات تُستخدم في تبادل المعلومات بين التطبيقات.", "o": ["XML", "JSON", "PHP", "Java"], "a": 1}, {"q": "أي من رموز الحالة التالية يُشير إلى خطأ داخلي في الخادم؟", "o": ["200", "404", "500", "302"], "a": 2}, {"q": "أحد هذه التقنيات يُستخدم عادةً لطلب صفحة ويب أو نتائج بحث:", "o": ["POST", "GET", "API", "JSON"], "a": 1}, {"q": "ما الصيغة النصية التي تُستخدم لتمثيل البيانات المهيكلة باستخدام كائنات ومصفوفات؟", "o": ["HTML", "JSON", "CSS", "SQL"], "a": 1}, {"q": "أي من التالي يُستخدم لتأمين الاتصال بين العميل والخادم ومنع التجسس؟", "o": ["HTTP", "HTTPS", "API", "JSON"], "a": 1}, {"q": "ما المصطلح الخاص بالجانب الذي يطلب البيانات أو المعالجة من الخادم؟", "o": ["المضيف", "الموجه", "العميل", "الخادم"], "a": 2}, {"q": "ما المصطلح الخاص بالجانب الذي يستقبل الطلبات من العملاء ويعالجها ويعد الاستجابات؟", "o": ["المتصفح", "العميل", "الخادم", "قاعدة البيانات"], "a": 2}, {"q": "ما البروتوكول المستخدم للوصول إلى الويب عبر اتصال TLS آمن؟", "o": ["JSON", "HTTPS", "HTTP", "FTP"], "a": 1}, {"q": "ما المصطلح الخاص بطريقة طلب HTTP لاسترجاع البيانات من الخادم؟", "o": ["GET", "API", "TLS", "POST"], "a": 0}, {"q": "ما المصطلح الخاص بنظام تبادل البيانات بين برمجيات مختلفة؟", "o": ["JSON", "HTML", "API", "CSS"], "a": 2}, {"q": "ماذا يعني رمز الحالة 500؟", "o": ["حدثت مشكلة في جانب الخادم", "الاتصال آمن", "المورد المطلوب غير موجود", "تمت معالجة الطلب بنجاح"], "a": 0}, {"q": "أي أسلوب HTTP يُستخدم عادة لطلب مورد أو بيانات من الخادم؟", "o": ["JSON", "TLS", "GET", "POST"], "a": 2}, {"q": "أي أسلوب HTTP يُستخدم عادة لإرسال بيانات ليعالجها الخادم؟", "o": ["404", "HTTPS", "GET", "POST"], "a": 3}, {"q": "أي مما يلي مثال على استخدام GET؟", "o": ["إرسال محتويات نموذج", "استرجاع نتائج البحث", "إرسال معلومات تسجيل الدخول", "تخزين بيانات العميل"], "a": 1}, {"q": "أي مما يلي مثال على استخدام POST؟", "o": ["إرسال معلومات تسجيل الدخول", "فتح رابط https", "عرض صفحة ويب", "استرجاع نتائج البحث"], "a": 0}, {"q": "ما HTTPS بحسب الدرس؟", "o": ["صيغة لتبادل البيانات", "استخدام HTTP عبر اتصال TLS آمن", "بروتوكول بديل يستغني عن HTTP", "رمز حالة يدل على النجاح"], "a": 1}, {"q": "ما الدور الذي يقوم به TLS في HTTPS؟", "o": ["تحديد رمز الحالة", "ضغط الصور", "حماية سرية الاتصال وسلامته ومصادقة الخادم", "تخزين البيانات"], "a": 2}, {"q": "ماذا يعني أن عنوان الموقع يبدأ بـ https:// ؟", "o": ["أن الموقع لا يعيد بيانات JSON", "أن الموقع يستخدم GET فقط", "أن الموقع لا يستخدم HTTP", "أن الموقع يستخدم اتصال HTTPS"], "a": 3}, {"q": "ما تعريف واجهة برمجة التطبيقات (API) في الدرس؟", "o": ["مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر", "لغة برمجة لبناء الواجهات", "قاعدة بيانات لتخزين المنشورات", "بروتوكول لتشفير الاتصال"], "a": 0}, {"q": "ما تعريف JSON في الدرس؟", "o": ["رمز حالة للخادم", "صيغة نصية لتمثيل وتبادل البيانات المهيكلة باستخدام كائنات ومصفوفات", "لغة تصميم صفحات الويب", "بروتوكول آمن للنقل"], "a": 1}, {"q": "في البيانات {\"city\": \"Cairo\", \"temperature\": 31} ما المفتاح وما القيمة في أول عنصر؟", "o": ["المفتاح temperature والقيمة 31", "المفتاح 31 والقيمة temperature", "المفتاح Cairo والقيمة city", "المفتاح city والقيمة Cairo"], "a": 3}, {"q": "ما الفكرة الرئيسية لدرس طرق اتصال تطبيقات الويب؟", "o": ["يتواصل تطبيق الويب كمنظومة: يطلب العميل ويستجيب الخادم باستخدام HTTP/HTTPS وطريقة طلب ورمز حالة، وغالبًا API تعيد بيانات JSON", "أن JSON صيغة لتشفير الاتصال", "أن HTTPS بروتوكول بديل عن HTTP", "أن العميل هو الذي يعالج الطلبات على الخادم"], "a": 0}, {"q": "بحسب تمرين الدرس، ما البروتوكول الذي يستخدمه الويب لتبادل الرسائل؟", "o": ["HTML", "API", "JSON", "HTTP"], "a": 3}, {"q": "خدمة الطقس تعيد توقعاتها بصيغة JSON، فأي طريقة طلب يستخدمها العميل لاسترجاعها؟", "o": ["TLS", "500", "POST", "GET"], "a": 3}, {"q": "في تطبيق مدرسي يسجّل فيه الطلاب الدخول، أي أسلوب HTTP أنسب لتسجيل الدخول؟", "o": ["404", "POST", "GET", "HTTPS"], "a": 1}]};</script>
+<script>
+(function(){
+  var D=window.QZ, n=D.items.length, i=0, correct=0, answered=0, locked=false;
+  var elNum=document.getElementById('qNum'), elQ=document.getElementById('qText'),
+      elOpts=document.getElementById('qOpts'), elFb=document.getElementById('qFb'),
+      elNext=document.getElementById('qNext'), elCard=document.getElementById('card'),
+      elEnd=document.getElementById('end'), elProg=document.getElementById('progFill'),
+      elScore=document.getElementById('score'), elEndBig=document.getElementById('endBig'),
+      elEndMsg=document.getElementById('endMsg'), elRetry=document.getElementById('retry'),
+      sBtn=document.getElementById('soundBtn');
+  var L=['أ','ب','ج','د'];
+  var soundOn=true;
+  try{ var s=localStorage.getItem('yrm-quiz-sound'); if(s==='off') soundOn=false; }catch(e){}
+  var auR=new Audio('../assets/audio/right.mp3'); var auW=new Audio('../assets/audio/wrong.mp3');
+  auR.preload='auto'; auW.preload='auto'; auR.volume=0.85; auW.volume=0.7;
+  function paintSound(){ sBtn.setAttribute('aria-pressed',soundOn?'true':'false'); sBtn.textContent=soundOn?'الصوت شغال':'الصوت مقفول'; }
+  paintSound();
+  sBtn.addEventListener('click',function(){ soundOn=!soundOn; try{localStorage.setItem('yrm-quiz-sound',soundOn?'on':'off');}catch(e){} paintSound(); });
+  function play(a){ if(!soundOn) return; try{ a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  function scoreText(){ elScore.textContent = answered ? (correct+' صح من '+answered) : (n+' سؤال'); }
+
+  function render(){
+    locked=false;
+    var it=D.items[i];
+    elNum.innerHTML='<b>'+(i+1)+'</b><span>سؤال '+(i+1)+' من '+n+'</span>';
+    elQ.textContent=it.q;
+    elOpts.innerHTML='';
+    it.o.forEach(function(txt,k){
+      var li=document.createElement('li');
+      var b=document.createElement('button');
+      b.type='button'; b.className='qz-opt'; b.setAttribute('data-k',k);
+      b.innerHTML='<span class="qz-opt__l">'+L[k]+'</span><span>'+escapeHtml(txt)+'</span>';
+      b.addEventListener('click',function(){ answer(k,b); });
+      li.appendChild(b); elOpts.appendChild(li);
+    });
+    elFb.className='qz-fb'; elFb.textContent='';
+    elNext.className='qz-next';
+    elNext.textContent = (i===n-1) ? 'شوف النتيجة' : 'السؤال التالي';
+    elCard.style.display='';
+    elEnd.className='qz-end';
+    elProg.style.width=((i)/n*100).toFixed(2)+'%';
+    scoreText();
+  }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function answer(k,btn){
+    if(locked) return; locked=true; answered++;
+    var it=D.items[i], ok=(k===it.a);
+    if(ok){ correct++; }
+    Array.prototype.forEach.call(elOpts.querySelectorAll('.qz-opt'),function(b){
+      b.disabled=true;
+      var kk=Number(b.getAttribute('data-k'));
+      if(kk===it.a) b.classList.add('is-ok');
+      if(kk===k && !ok) b.classList.add('is-bad');
+    });
+    if(ok){ elFb.className='qz-fb on ok'; elFb.textContent='إجابة صح ✓'; play(auR); }
+    else { elFb.className='qz-fb on bad'; elFb.textContent='الإجابة الصح: '+L[it.a]; play(auW); }
+    elNext.className='qz-next on';
+    scoreText();
+    elProg.style.width=((i+1)/n*100).toFixed(2)+'%';
+  }
+
+  elNext.addEventListener('click',function(){
+    if(i===n-1){ finish(); return; }
+    i++; render(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  function finish(){
+    elCard.style.display='none';
+    var pct=Math.round(correct/n*100), msg;
+    if(pct>=90) msg='ممتاز، إنت ماسك الدرس كويس.';
+    else if(pct>=75) msg='كويس جدًا، راجع الأسئلة اللي غلطت فيها وبقى تمام.';
+    else if(pct>=50) msg='نص الطريق. راجع الدرس تاني وجرّب الاختبار من جديد.';
+    else msg='محتاج ترجع للدرس تاني، وبعدها جرّب الاختبار من أول.';
+    elEndBig.textContent=correct;
+    elEndMsg.textContent=msg+' · '+pct+'٪';
+    elEnd.className='qz-end on';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  elRetry.addEventListener('click',function(){ i=0; correct=0; answered=0; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  render();
+})();
+</script>
+</body>
+</html>

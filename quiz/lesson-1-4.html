@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي · اختبار الدرس 1-4</title>
+<meta name="description" content="اختبار قصير على درس القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي: 40 سؤال اختيار من متعدد بتصحيح فوري." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/fonts/fonts.css" />
+<style>
+:root{--bg:#FDFCFB;--bg-tint:#FBF5EF;--ink:#1A1714;--ink-2:#666158;--ink-3:#8A8378;--line:rgba(26,23,20,.11);--card:#FFFFFF;--accent:#D66016;--accent-dark:#B44E0E;--accent-soft:rgba(214,96,22,.08);--ok:#1E7A46;--ok-soft:rgba(30,122,70,.10);--bad:#C0342B;--bad-soft:rgba(192,52,43,.09);--teal:#0E7268;--r-md:10px;--r-lg:14px;--pill:999px;--shadow-sm:0 1px 2px rgba(26,23,20,.05),0 2px 8px rgba(26,23,20,.04)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.85;direction:rtl}
+a{color:inherit}
+.qz-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(253,252,251,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.qz-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:var(--pill);background:var(--ink);color:#fff}
+.qz-code{font-size:12.5px;font-weight:700;color:var(--teal);background:rgba(14,114,104,.09);border-radius:var(--pill);padding:4px 10px}
+.qz-score{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.qz-sound{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:var(--pill);padding:7px 11px;cursor:pointer}
+.qz-sound[aria-pressed="false"]{color:var(--ink-3);border-style:dashed}
+.qz-wrap{max-width:680px;margin:0 auto;padding:18px 14px 56px}
+.qz-kicker{font-size:12px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{font-size:22px;font-weight:700;line-height:1.55;margin:0 0 6px}
+.qz-sub{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.qz-prog{height:6px;background:rgba(26,23,20,.08);border-radius:var(--pill);overflow:hidden;margin:0 0 18px}
+.qz-prog__fill{height:100%;width:0;background:var(--accent);border-radius:var(--pill);transition:width .25s ease}
+.qz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px 14px 18px}
+.qz-num{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 10px}
+.qz-num b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px}
+.qz-q{font-size:17px;font-weight:600;line-height:1.75;margin:0 0 14px}
+.qz-opts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.qz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.qz-opt:active{transform:translateY(1px)}
+.qz-opt__l{flex:0 0 auto;font-weight:700;color:var(--ink-3);min-width:18px}
+.qz-opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qz-opt.is-ok .qz-opt__l{color:var(--ok)}
+.qz-opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.qz-opt.is-bad .qz-opt__l{color:var(--bad)}
+.qz-opt:disabled{cursor:default;opacity:1}
+.qz-fb{display:none;margin:14px 0 0;font-size:14.5px;font-weight:700}
+.qz-fb.on{display:block}
+.qz-fb.ok{color:var(--ok)}
+.qz-fb.bad{color:var(--bad)}
+.qz-next{display:none;width:100%;margin:14px 0 0;font-family:inherit;font-size:15.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:var(--pill);padding:13px 18px;cursor:pointer}
+.qz-next.on{display:block}
+.qz-next:active{background:var(--accent-dark)}
+.qz-end{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:22px 16px;text-align:center}
+.qz-end.on{display:block}
+.qz-end__k{font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.qz-end__big{font-size:44px;font-weight:700;line-height:1.2;margin:0}
+.qz-end__of{font-size:14px;color:var(--ink-2);margin:4px 0 10px}
+.qz-end__msg{font-size:15px;margin:0 0 16px}
+.qz-end__btns{display:grid;gap:9px}
+.qz-btn{display:block;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;text-align:center;border-radius:var(--pill);padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.qz-btn--ghost{background:transparent;color:var(--ink)}
+.qz-nav{display:flex;gap:8px;justify-content:space-between;margin:22px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.qz-nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.qz-foot{margin:18px 0 0;font-size:12px;color:var(--ink-3);text-align:center}
+@media (min-width:700px){h1{font-size:26px}.qz-q{font-size:18px}.qz-card{padding:22px 20px 24px}}
+</style>
+</head>
+<body>
+<header class="qz-bar">
+  <a class="qz-back" href="../index.html#quiz">الموقع</a>
+  <span class="qz-code">1-4</span>
+  <span class="qz-score" id="score"></span>
+  <button class="qz-sound" id="soundBtn" type="button" aria-pressed="true">الصوت شغال</button>
+</header>
+<main class="qz-wrap">
+  <p class="qz-kicker">بنك الأسئلة · الصف الثاني الثانوي</p>
+  <h1>القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</h1>
+  <p class="qz-sub">40 سؤال اختيار من متعدد · تصحيح فوري</p>
+  <div class="qz-prog" role="progressbar" aria-label="تقدم الاختبار"><div class="qz-prog__fill" id="progFill"></div></div>
+
+  <section class="qz-card" id="card">
+    <p class="qz-num" id="qNum"></p>
+    <p class="qz-q" id="qText"></p>
+    <ul class="qz-opts" id="qOpts"></ul>
+    <p class="qz-fb" id="qFb" aria-live="polite"></p>
+    <button class="qz-next" id="qNext" type="button">السؤال التالي</button>
+  </section>
+
+  <section class="qz-end" id="end" aria-live="polite">
+    <p class="qz-end__k">نتيجتك في الدرس</p>
+    <p class="qz-end__big" id="endBig">0</p>
+    <p class="qz-end__of">من 40 سؤال</p>
+    <p class="qz-end__msg" id="endMsg"></p>
+    <div class="qz-end__btns">
+      <button class="qz-btn" id="retry" type="button">جرّب تاني</button>
+      <a class="qz-btn qz-btn--ghost" href="../index.html#quiz">اختبار درس تاني</a>
+    </div>
+  </section>
+
+  <nav class="qz-nav"><a href="lesson-1-3.html">→ الدرس السابق: خدمات الذكاء الاصطناعي اليومية واستخداماته في القطاعات</a><a href="lesson-2-1.html">الدرس اللي بعده: تقنيات التشفير والمصادقة ←</a></nav>
+  <p class="qz-foot">يوسف رضا · مهندس برمجة وذكاء اصطناعي</p>
+</main>
+<script>window.QZ={"lesson": "1-4", "title": "القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي", "items": [{"q": "أي من الخيارات التالية يُعد سببًا غير مناسب أو غير صحيح لنشوء التحيز الخوارزمي؟", "o": ["بيانات تدريب متحيزة", "انعكاس نزعات تمييزية سابقة في البيانات", "سرعة معالجة الحاسوب بطيئة", "وجود بيانات غير كافية عن سمات معينة"], "a": 2}, {"q": "ماذا يمثل مصطلح «التحيز الخوارزمي» في أنظمة الذكاء الاصطناعي؟", "o": ["نمط في مخرجات الذكاء الاصطناعي قد يؤدي إلى نتائج غير عادلة أو ضارة", "تقنية تتيح للبشر فهم سبب اتخاذ الذكاء الاصطناعي حكمًا معينًا", "التعامل المناسب مع البيانات الشخصية وحمايتها", "تحديد الجهات المسؤولة عن النظام وقراراته وآثاره"], "a": 0}, {"q": "أي من الخيارات الآتية يمثل المفهوم الدقيق لـ «بيانات التدريب»؟", "o": ["الأمثلة التي يتعلم منها نظام الذكاء الاصطناعي أنماطه قبل استخدامه", "تقنية تتيح للبشر فهم سبب اتخاذ الذكاء الاصطناعي حكمًا معينًا", "تحديد الجهات المسؤولة عن النظام وقراراته وآثاره", "عدم التمييز ظلمًا ضد أي شخص أو مجموعة"], "a": 0}, {"q": "ما هي إحدى قضايا الخصوصية المرتبطة بالذكاء الاصطناعي؟", "o": ["تحسن سرعة حوسبة الذكاء الاصطناعي", "إنشاء الذكاء الاصطناعي لأعمال إبداعية", "التعرف على الأفراد وتتبعهم من خلال تقنية التعرف على الوجه", "زيادة كفاءة المعالجات الدقيقة"], "a": 2}, {"q": "ما هو المصطلح الذي يصف التقنية التي تتيح للبشر فهم العوامل والسبب الذي أدى بالذكاء الاصطناعي إلى اتخاذ حكم معين؟", "o": ["الحوسبة السحابية", "الذكاء الاصطناعي القابل للتفسير (XAI)", "الحوسبة الطرفية", "التحيز الخوارزمي"], "a": 1}, {"q": "ما الفرق الأساسي بين «المسؤولية» و«المساءلة» كما تم توضيحه في الدرس؟", "o": ["المسؤولية تعني إظهار عملية اتخاذ القرار بينما المساءلة تعني سرعة المعالجة", "المسؤولية تتعلق بتحديد أدوار وواجبات الأطراف، بينما المساءلة تعني تحديد الجهات التي يمكن محاسبتها وفق أدوارها", "المساءلة هي التقنية التي تفهم منطق الذكاء الاصطناعي بينما المسؤولية هي جمع البيانات", "لا يوجد أي فرق بينهما، مصطلحان مترادفان تمامًا"], "a": 1}, {"q": "من بين المبادئ الأساسية لأخلاقيات الذكاء الاصطناعي، ما هو المبدأ الذي يقتضي عدم التمييز ظلمًا ضد أي شخص أو مجموعة بعينها؟", "o": ["الشفافية", "المساءلة", "العدالة", "حماية الخصوصية"], "a": 2}, {"q": "ما هو المبدأ الذي يشير إلى إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده؟", "o": ["العدالة", "الشفافية", "حماية الخصوصية", "المسؤولية"], "a": 1}, {"q": "نمط في مخرجات الذكاء الاصطناعي قد يؤدي إلى نتائج غير عادلة أو ضارة، وينشأ من البيانات أو التصميم يسمى:", "o": ["الذكاء الاصطناعي القابل للتفسير (XAI)", "التحيز الخوارزمي", "الشفافية المطلقة", "حماية الخصوصية"], "a": 1}, {"q": "تقنية تتيح للبشر فهم سبب اتخاذ الذكاء الاصطناعي حكمًا معينًا وتساعد على تجنب مشكلة الصندوق الأسود هي:", "o": ["الذكاء الاصطناعي القابل للتفسير (XAI)", "الحوسبة الطرفية", "بيانات التدريب", "التحيز الخوارزمي"], "a": 0}, {"q": "المبدأ الذي يعني التعامل مع المعلومات الشخصية بشكل مناسب وحمايتها هو:", "o": ["العدالة", "الشفافية", "حماية الخصوصية", "المساءلة"], "a": 2}, {"q": "تحديد الجهات المسؤولة عن النظام وقراراته وآثاره وإمكان محاسبتها وفق أدوارها يمثل مبدأ:", "o": ["الشفافية", "العدالة", "المساءلة", "حماية الخصوصية"], "a": 2}, {"q": "الأمثلة التي يتعلم منها نظام الذكاء الاصطناعي أنماطه قبل استخدامه وتؤثر بشكل مباشر على جودة مخرجاته تسمى:", "o": ["بيانات التدريب", "خوارزميات التشفير", "الأجهزة الطرفية", "الذاكرة العشوائية"], "a": 0}, {"q": "إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده يُعد تعريفًا دقيقًا لمبدأ:", "o": ["العدالة", "الشفافية", "المساءلة", "حماية الخصوصية"], "a": 1}, {"q": "عدم التمييز ظلمًا ضد أي شخص أو مجموعة بعينها في أحكام ومخرجات الذكاء الاصطناعي يمثل مبدأ:", "o": ["العدالة", "الشفافية", "حماية الخصوصية", "المساءلة"], "a": 0}, {"q": "الأسلوب أو التقنية التي تساعد البشر على فهم العوامل التي أسهمت في وصول النظام إلى مخرج أو قرار معين هي:", "o": ["التحيز الخوارزمي", "الذكاء الاصطناعي القابل للتفسير (XAI)", "الجمع الجماعي للبيانات", "تدقيق الشبكات"], "a": 1}, {"q": "تحديد أدوار وواجبات الأطراف المرتبطة بتطوير النظام وتشغيله واستخدامه (المطور، المشغل، المستخدم) يشير إلى مصطلح:", "o": ["المسؤولية", "التحيز الخوارزمي", "بيانات التدريب", "الشفافية"], "a": 0}, {"q": "نظام أو تقنية تجمع كميات كبيرة من بيانات السلوك عبر الإنترنت وتسمح بتتبع الأفراد في الأماكن العامة تثير قضايا تتعلق بـ:", "o": ["سرعة المعالجة الحاسوبية", "حماية الخصوصية", "كفاءة الذاكرة المركزية", "قانون مور"], "a": 1}, {"q": "إحدى الآتي تمثل الوصف الدقيق لمبدأ «المساءلة»:", "o": ["إتاحة معلومات واضحة عن النظام وحدوده", "عدم التمييز ظلمًا ضد أي شخص أو مجموعة", "تحديد الجهات المسؤولة عن النظام وقراراته وإمكان محاسبتها وفق أدوارها", "فهم العوامل التي أسهمت في وصول النظام إلى مخرج معين"], "a": 2}, {"q": "أي من الخيارات التالية يُعد مثالًا واضحًا على التحيز في أنظمة الذكاء الاصطناعي؟", "o": ["نظام توظيف يفضل فئة بصورة غير عادلة أو نظام تعرف على الوجه تقل دقته مع فئات معينة", "برنامج لتنظيم المجلدات والملفات الشخصية على الحاسوب المحلي", "تطبيق لحساب العمليات الرياضية البسيطة والعمليات الهندسية", "أداة لتعديل صور المناظر الطبيعية وتحسين إضاءتها"], "a": 0}, {"q": "ما السؤال الرئيسي الذي يجيب عنه الدرس؟", "o": ["ما القضايا الأخلاقية التي تنشأ مع انتشار الذكاء الاصطناعي، وما المبادئ التي ينبغي أن توجّه كيفية استخدامنا له؟", "كيف نبرمج الشبكات العصبية من الصفر؟", "كيف نختار بيانات التدريب الأكبر حجمًا؟", "ما أسرع معالج يمكن استخدامه في تدريب النماذج؟"], "a": 0}, {"q": "ما الفكرة الرئيسية للدرس؟", "o": ["التحيز مشكلة في الأجهزة وليس في البيانات", "زيادة حجم البيانات تحل كل مشاكل الذكاء الاصطناعي", "الشفافية وحدها تكفي لضمان عدالة الأنظمة", "إذا كانت بيانات التدريب متحيزة، يمكن لنظام الذكاء الاصطناعي أن يكرر هذا التحيز في أحكامه"], "a": 3}, {"q": "بحسب خلاصة الدرس، ماذا يعني استخدام الذكاء الاصطناعي بمسؤولية؟", "o": ["شراء أحدث الأنظمة", "التحقق من التحيز والقدرة على شرح القرارات ومعرفة من هو المسؤول", "تقليل عدد المستخدمين", "الاعتماد على النظام في كل القرارات"], "a": 1}, {"q": "أي مجموعة تمثل المبادئ الأربعة الأساسية لأخلاقيات الذكاء الاصطناعي التي يركز عليها الدرس؟", "o": ["السرعة، والدقة، والتكلفة، والحجم", "العدالة، والسرعة، والتخزين، والشبكة", "العدالة، والشفافية، وحماية الخصوصية، والمساءلة", "الشفافية، والبرمجة، والتصميم، والاختبار"], "a": 2}, {"q": "ما الذي توضحه ملاحظة الدرس عن المساءلة؟", "o": ["أنها القدرة على شرح القرار", "أنها سرعة معالجة القرار", "أنها تحديد من يُحاسب على النتيجة، وليست القدرة على شرح القرار", "أنها جمع البيانات الشخصية"], "a": 2}, {"q": "أي مما يلي يمثل قضية خصوصية مرتبطة بالذكاء الاصطناعي كما يعرضها الدرس؟", "o": ["تحسن سرعة الحوسبة", "المراقبة بالتعرف على الوجه في الأماكن العامة، والجمع الجماعي لبيانات السلوك عبر الإنترنت", "زيادة سعة الذاكرة", "انخفاض سعر الأجهزة"], "a": 1}, {"q": "لماذا يصعب تقييم النظام واكتشاف أخطائه أو تحيزه عندما تكون آلية الوصول إلى النتيجة غير واضحة؟", "o": ["لأن البيانات تصبح أكبر", "لأن النظام يصبح أبطأ", "لأن المستخدمين يرفضون استخدامه", "لأن الغموض يمنع التحقق من سبب القرار ومقارنته بالواقع"], "a": 3}, {"q": "ماذا يقول الدرس عن توزيع المسؤولية بين الأطراف؟", "o": ["لا يوجد توزيع واحد للمسؤولية يصلح لكل السياقات", "المطور وحده مسؤول دائمًا", "الجهة المشغّلة وحدها مسؤولة دائمًا", "المستخدم وحده مسؤول دائمًا"], "a": 0}, {"q": "من أين يمكن أن ينشأ التحيز الخوارزمي بحسب تعريف الدرس؟", "o": ["من لغة البرمجة المستخدمة", "من البيانات، أو تصميم النظام، أو طريقة استخدامه، أو السياق البشري والاجتماعي", "من نوع الشاشة", "من سرعة المعالج فقط"], "a": 1}, {"q": "أي مما يلي يعد من أسباب التحيز في بيانات التدريب؟", "o": ["استخدام معالج أسرع", "كثرة عدد الخوادم", "وجود بيانات غير كافية عن سمات معينة", "طول وقت التدريب"], "a": 2}, {"q": "أي مما يلي يذكره الدرس كمثال على تحيز النظام في الاستخدام الواقعي؟", "o": ["أداة تنظيم ملفات", "برنامج تعديل صور", "برنامج حساب رياضي", "نظام تعرف على الوجه تقل دقته مع فئات معينة"], "a": 3}, {"q": "مدرسة تريد استخدام كاميرات التعرف على الوجه لتسجيل الحضور تلقائيًا. أي مبدأ من مبادئ الدرس يتصل مباشرة بهذا الاستخدام؟", "o": ["حماية الخصوصية", "كفاءة الذاكرة", "سرعة المعالجة", "قانون مور"], "a": 0}, {"q": "بحسب مسار التعلم في الدرس، ما الموضوع الذي سيُدرَس في الفصل التالي؟", "o": ["الأمن في مجتمع المعلومات", "البرمجة بلغة بايثون", "قواعد البيانات", "الشبكات العصبية"], "a": 0}, {"q": "ما العلاقة التي يوضحها الدرس بين تمثيل بيانات التدريب للواقع وتحيز المخرجات؟", "o": ["التمثيل يؤثر في السرعة فقط", "كلما قلّت ممثليتها للواقع زاد احتمال تحيّز المخرجات", "كلما زاد حجمها قلّت دقتها", "لا توجد علاقة بينهما"], "a": 1}, {"q": "بحسب خطوات «فكّر كمهندس»، ما أول خطوة عند فحص نظام توظيف يعمل بالذكاء الاصطناعي؟", "o": ["حذف البيانات كلها", "زيادة عدد الخوادم", "تغيير إصدار النموذج", "استقص: البحث عن حالة موثقة وتحديد الفئة المتأثرة والعوامل المحتملة"], "a": 3}, {"q": "عندما تستخدم شركة نظام ذكاء اصطناعي في التوظيف، من الذي قد يتحمل المسؤولية بحسب الدرس؟", "o": ["المستخدم فقط", "الشركة المصنّعة للحاسوب", "المطور والجهة المشغّلة والمستخدم، ويختلف التوزيع بحسب السياق", "لا أحد"], "a": 2}, {"q": "أي مما يلي يوضح قضية الجمع الجماعي للبيانات كما يعرضها الدرس؟", "o": ["جمع وتحليل كميات كبيرة من بيانات السلوك عبر الإنترنت", "تقليل استهلاك الطاقة", "تسريع المعالج", "زيادة دقة الشاشة"], "a": 0}, {"q": "لماذا تُعد المساءلة مهمة عندما ينتج النظام قرارًا خاطئًا أو ضارًا؟", "o": ["لأنها تمنع ظهور الأخطاء", "لأنها تزيد سرعة النظام", "لأنها تلغي الحاجة إلى بيانات التدريب", "لأنها تحدد من يُحاسب على النتيجة وفق أدواره"], "a": 3}, {"q": "أي مما يلي يوضح أن التحيز قد ينشأ من طريقة استخدام النظام أو سياقه لا من البيانات وحدها؟", "o": ["تقليل زمن الاستجابة", "زيادة عدد بيانات التدريب", "استخدام نظام صُمم لسياق في سياق مختلف تمامًا", "تغيير نوع المعالج"], "a": 2}, {"q": "كيف تربط خلاصة الدرس بين المبادئ الأربعة والاستخدام المسؤول؟", "o": ["المبادئ الأربعة بديل عن بيانات التدريب", "المبادئ الأربعة إطار يسترشد به المستخدم المسؤول للذكاء الاصطناعي", "المبادئ الأربعة تزيد سرعة النماذج", "المبادئ الأربعة تخص المطورين فقط"], "a": 1}]};</script>
+<script>
+(function(){
+  var D=window.QZ, n=D.items.length, i=0, correct=0, answered=0, locked=false;
+  var elNum=document.getElementById('qNum'), elQ=document.getElementById('qText'),
+      elOpts=document.getElementById('qOpts'), elFb=document.getElementById('qFb'),
+      elNext=document.getElementById('qNext'), elCard=document.getElementById('card'),
+      elEnd=document.getElementById('end'), elProg=document.getElementById('progFill'),
+      elScore=document.getElementById('score'), elEndBig=document.getElementById('endBig'),
+      elEndMsg=document.getElementById('endMsg'), elRetry=document.getElementById('retry'),
+      sBtn=document.getElementById('soundBtn');
+  var L=['أ','ب','ج','د'];
+  var soundOn=true;
+  try{ var s=localStorage.getItem('yrm-quiz-sound'); if(s==='off') soundOn=false; }catch(e){}
+  var auR=new Audio('../assets/audio/right.mp3'); var auW=new Audio('../assets/audio/wrong.mp3');
+  auR.preload='auto'; auW.preload='auto'; auR.volume=0.85; auW.volume=0.7;
+  function paintSound(){ sBtn.setAttribute('aria-pressed',soundOn?'true':'false'); sBtn.textContent=soundOn?'الصوت شغال':'الصوت مقفول'; }
+  paintSound();
+  sBtn.addEventListener('click',function(){ soundOn=!soundOn; try{localStorage.setItem('yrm-quiz-sound',soundOn?'on':'off');}catch(e){} paintSound(); });
+  function play(a){ if(!soundOn) return; try{ a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  function scoreText(){ elScore.textContent = answered ? (correct+' صح من '+answered) : (n+' سؤال'); }
+
+  function render(){
+    locked=false;
+    var it=D.items[i];
+    elNum.innerHTML='<b>'+(i+1)+'</b><span>سؤال '+(i+1)+' من '+n+'</span>';
+    elQ.textContent=it.q;
+    elOpts.innerHTML='';
+    it.o.forEach(function(txt,k){
+      var li=document.createElement('li');
+      var b=document.createElement('button');
+      b.type='button'; b.className='qz-opt'; b.setAttribute('data-k',k);
+      b.innerHTML='<span class="qz-opt__l">'+L[k]+'</span><span>'+escapeHtml(txt)+'</span>';
+      b.addEventListener('click',function(){ answer(k,b); });
+      li.appendChild(b); elOpts.appendChild(li);
+    });
+    elFb.className='qz-fb'; elFb.textContent='';
+    elNext.className='qz-next';
+    elNext.textContent = (i===n-1) ? 'شوف النتيجة' : 'السؤال التالي';
+    elCard.style.display='';
+    elEnd.className='qz-end';
+    elProg.style.width=((i)/n*100).toFixed(2)+'%';
+    scoreText();
+  }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function answer(k,btn){
+    if(locked) return; locked=true; answered++;
+    var it=D.items[i], ok=(k===it.a);
+    if(ok){ correct++; }
+    Array.prototype.forEach.call(elOpts.querySelectorAll('.qz-opt'),function(b){
+      b.disabled=true;
+      var kk=Number(b.getAttribute('data-k'));
+      if(kk===it.a) b.classList.add('is-ok');
+      if(kk===k && !ok) b.classList.add('is-bad');
+    });
+    if(ok){ elFb.className='qz-fb on ok'; elFb.textContent='إجابة صح ✓'; play(auR); }
+    else { elFb.className='qz-fb on bad'; elFb.textContent='الإجابة الصح: '+L[it.a]; play(auW); }
+    elNext.className='qz-next on';
+    scoreText();
+    elProg.style.width=((i+1)/n*100).toFixed(2)+'%';
+  }
+
+  elNext.addEventListener('click',function(){
+    if(i===n-1){ finish(); return; }
+    i++; render(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  function finish(){
+    elCard.style.display='none';
+    var pct=Math.round(correct/n*100), msg;
+    if(pct>=90) msg='ممتاز، إنت ماسك الدرس كويس.';
+    else if(pct>=75) msg='كويس جدًا، راجع الأسئلة اللي غلطت فيها وبقى تمام.';
+    else if(pct>=50) msg='نص الطريق. راجع الدرس تاني وجرّب الاختبار من جديد.';
+    else msg='محتاج ترجع للدرس تاني، وبعدها جرّب الاختبار من أول.';
+    elEndBig.textContent=correct;
+    elEndMsg.textContent=msg+' · '+pct+'٪';
+    elEnd.className='qz-end on';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  elRetry.addEventListener('click',function(){ i=0; correct=0; answered=0; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  render();
+})();
+</script>
+</body>
+</html>

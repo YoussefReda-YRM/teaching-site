@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية · اختبار الدرس 4-2</title>
+<meta name="description" content="اختبار قصير على درس تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية: 40 سؤال اختيار من متعدد بتصحيح فوري." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/fonts/fonts.css" />
+<style>
+:root{--bg:#FDFCFB;--bg-tint:#FBF5EF;--ink:#1A1714;--ink-2:#666158;--ink-3:#8A8378;--line:rgba(26,23,20,.11);--card:#FFFFFF;--accent:#D66016;--accent-dark:#B44E0E;--accent-soft:rgba(214,96,22,.08);--ok:#1E7A46;--ok-soft:rgba(30,122,70,.10);--bad:#C0342B;--bad-soft:rgba(192,52,43,.09);--teal:#0E7268;--r-md:10px;--r-lg:14px;--pill:999px;--shadow-sm:0 1px 2px rgba(26,23,20,.05),0 2px 8px rgba(26,23,20,.04)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.85;direction:rtl}
+a{color:inherit}
+.qz-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(253,252,251,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.qz-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:var(--pill);background:var(--ink);color:#fff}
+.qz-code{font-size:12.5px;font-weight:700;color:var(--teal);background:rgba(14,114,104,.09);border-radius:var(--pill);padding:4px 10px}
+.qz-score{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.qz-sound{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:var(--pill);padding:7px 11px;cursor:pointer}
+.qz-sound[aria-pressed="false"]{color:var(--ink-3);border-style:dashed}
+.qz-wrap{max-width:680px;margin:0 auto;padding:18px 14px 56px}
+.qz-kicker{font-size:12px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{font-size:22px;font-weight:700;line-height:1.55;margin:0 0 6px}
+.qz-sub{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.qz-prog{height:6px;background:rgba(26,23,20,.08);border-radius:var(--pill);overflow:hidden;margin:0 0 18px}
+.qz-prog__fill{height:100%;width:0;background:var(--accent);border-radius:var(--pill);transition:width .25s ease}
+.qz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px 14px 18px}
+.qz-num{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 10px}
+.qz-num b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px}
+.qz-q{font-size:17px;font-weight:600;line-height:1.75;margin:0 0 14px}
+.qz-opts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.qz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.qz-opt:active{transform:translateY(1px)}
+.qz-opt__l{flex:0 0 auto;font-weight:700;color:var(--ink-3);min-width:18px}
+.qz-opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qz-opt.is-ok .qz-opt__l{color:var(--ok)}
+.qz-opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.qz-opt.is-bad .qz-opt__l{color:var(--bad)}
+.qz-opt:disabled{cursor:default;opacity:1}
+.qz-fb{display:none;margin:14px 0 0;font-size:14.5px;font-weight:700}
+.qz-fb.on{display:block}
+.qz-fb.ok{color:var(--ok)}
+.qz-fb.bad{color:var(--bad)}
+.qz-next{display:none;width:100%;margin:14px 0 0;font-family:inherit;font-size:15.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:var(--pill);padding:13px 18px;cursor:pointer}
+.qz-next.on{display:block}
+.qz-next:active{background:var(--accent-dark)}
+.qz-end{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:22px 16px;text-align:center}
+.qz-end.on{display:block}
+.qz-end__k{font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.qz-end__big{font-size:44px;font-weight:700;line-height:1.2;margin:0}
+.qz-end__of{font-size:14px;color:var(--ink-2);margin:4px 0 10px}
+.qz-end__msg{font-size:15px;margin:0 0 16px}
+.qz-end__btns{display:grid;gap:9px}
+.qz-btn{display:block;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;text-align:center;border-radius:var(--pill);padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.qz-btn--ghost{background:transparent;color:var(--ink)}
+.qz-nav{display:flex;gap:8px;justify-content:space-between;margin:22px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.qz-nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.qz-foot{margin:18px 0 0;font-size:12px;color:var(--ink-3);text-align:center}
+@media (min-width:700px){h1{font-size:26px}.qz-q{font-size:18px}.qz-card{padding:22px 20px 24px}}
+</style>
+</head>
+<body>
+<header class="qz-bar">
+  <a class="qz-back" href="../index.html#quiz">الموقع</a>
+  <span class="qz-code">4-2</span>
+  <span class="qz-score" id="score"></span>
+  <button class="qz-sound" id="soundBtn" type="button" aria-pressed="true">الصوت شغال</button>
+</header>
+<main class="qz-wrap">
+  <p class="qz-kicker">بنك الأسئلة · الصف الثاني الثانوي</p>
+  <h1>تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية</h1>
+  <p class="qz-sub">40 سؤال اختيار من متعدد · تصحيح فوري</p>
+  <div class="qz-prog" role="progressbar" aria-label="تقدم الاختبار"><div class="qz-prog__fill" id="progFill"></div></div>
+
+  <section class="qz-card" id="card">
+    <p class="qz-num" id="qNum"></p>
+    <p class="qz-q" id="qText"></p>
+    <ul class="qz-opts" id="qOpts"></ul>
+    <p class="qz-fb" id="qFb" aria-live="polite"></p>
+    <button class="qz-next" id="qNext" type="button">السؤال التالي</button>
+  </section>
+
+  <section class="qz-end" id="end" aria-live="polite">
+    <p class="qz-end__k">نتيجتك في الدرس</p>
+    <p class="qz-end__big" id="endBig">0</p>
+    <p class="qz-end__of">من 40 سؤال</p>
+    <p class="qz-end__msg" id="endMsg"></p>
+    <div class="qz-end__btns">
+      <button class="qz-btn" id="retry" type="button">جرّب تاني</button>
+      <a class="qz-btn qz-btn--ghost" href="../index.html#quiz">اختبار درس تاني</a>
+    </div>
+  </section>
+
+  <nav class="qz-nav"><a href="lesson-4-1.html">→ الدرس السابق: أنواع الوسائط وخصائصها</a><a href="lesson-4-3.html">الدرس اللي بعده: طرق تقييم المواقع الإلكترونية ←</a></nav>
+  <p class="qz-foot">يوسف رضا · مهندس برمجة وذكاء اصطناعي</p>
+</main>
+<script>window.QZ={"lesson": "4-2", "title": "تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية", "items": [{"q": "أي من الخيارات التالية يمثل التعريف الأدق لمصطلح «شخصية المستخدم (Persona)»؟", "o": ["تمثيل بنسخته النهائية يتضمن الألوان والزخارف التصميمية المعقدة.", "تمثيل لنوع أو نمط من المستخدمين يستند قدر الإمكان إلى بحث أو بيانات عن أهدافهم واحتياجاتهم وسلوكهم وسياقهم.", "أداة لتقييم أداء خادم الموقع الإلكتروني وسرعة استجابته التقنية.", "نهج تصميم يعطي الأولوية لراحة منشئ الموقع ومطوريه فقط."], "a": 1}, {"q": "ماذا يمثل «المخطط الهيكلي (Wireframe)» في مراحل بناء وتخطيط مواقع الويب؟", "o": ["تصميم بصري نهائي يحتوي على كافة الألوان والخطوط الزخرفية.", "خوارزمية برمجية خلفية لتنظيم قواعد البيانات.", "مخطط أولي لتحديد أماكن العناصر وأولوياتها بمعزل عن التصميم البصري.", "أداة قياس سرعة تحميل صفحات الإنترنت عبر الهواتف الذكية."], "a": 2}, {"q": "ما هو المصطلح الذي يشير إلى مدى سهولة وفاعلية إنجاز المستخدم للمهمة المطلوبة داخل الموقع الإلكتروني؟", "o": ["إمكانية الوصول.", "قابلية الاستخدام.", "التباين البصري.", "التقارب الهيكلي."], "a": 1}, {"q": "أي من الآتي يعبر بدقة عن مفهوم «إمكانية الوصول (Accessibility)» في تصميم الويب؟", "o": ["تصميم المحتوى والواجهة بحيث يمكن للأشخاص ذوي الإعاقة استخدام الموقع والتفاعل معه ممن فيهم ذوو الاحتياجات الخاصة.", "تحديد أماكن العناصر وأولوياتها باستخدام تفاصيل بصرية قليلة.", "تجميع المعلومات المرتبطة قريبة من بعضها في الشاشة الواحدة.", "توحيد خط ولون العناوين في جميع صفحات الموقع الإلكتروني."], "a": 0}, {"q": "أي من الإجراءات الآتية يمثل التطبيق العملي لمبدأ «التكرار (Repetition)» من مبادئ CRAP في تصميم صفحات الموقع؟", "o": ["جعل العناوين ضخمة ومتغيرة الألوان عشوائيًا في كل صفحة.", "توحيد اللون والحجم والخط للعناوين في كل صفحة ومطابقة تصميم أيقونات النقاط.", "تشتيت انتباه المستخدم بتوزيع العناصر في أركان الشاشة بشكل متباعد.", "إخفاء أزرار التنقل الرئيسية داخل قوائم فرعية معقدة."], "a": 1}, {"q": "ما هي القاعدة الأساسية التي يعتمد عليها مبدأ «المحاذاة Alignment» في تصميم واجهات المستخدم باللغة العربية؟", "o": ["محاذاة النص الأساسي والعناصر من اليسار إلى اليمين حصرًا.", "توزيع العناصر عشوائيًا دون الالتزام بخط أساس مشترك.", "محاذاة العناصر حسب اتجاه اللغة وشبكة التصميم بحيث يكون اتجاه النص الأساسي من اليمين إلى اليسار باستخدام قواعد متسقة.", "الاعتماد على الزخارف الهندسية المعقدة لتغطية مساحات الفراغ."], "a": 2}, {"q": "ما هو المبدأ التصميمي من مبادئ CRAP الذي يختص بتجميع صور المنتجات وأسماءها وأسعارها قريبة من بعضها وترك مسافات هادفة بينها؟", "o": ["التباين.", "التكرار.", "المحاذاة.", "التقارب."], "a": 3}, {"q": "أي من الخيارات التالية يُعد الخيار غير المناسب أو المعلومة غير الملائمة عند إعداد «شخصية نموذجية (Persona)» للمستخدم المستهدف؟", "o": ["غرض المستخدم من استخدام الموقع الإلكتروني.", "أداء خادم الموقع الإلكتروني وسرعة استجابته التقنية.", "عمر المستخدم ومهنته وسياق استخدامه.", "التحديات والصعوبات التي يواجهها المستخدم."], "a": 1}, {"q": "بم يتم تصميم الويب الجيد؟", "o": ["من فهم المستخدم واحتياجاته وسياق استخدامه لا على ذوق المصمم فقط.", "من اختيار الألوان والزخارف البصرية الفاخرة أولًا.", "من كتابة الأكواد البرمجية الخلفية وقواعد البيانات.", "من زيادة سرعة خادم الاستضافة فقط."], "a": 0}, {"q": "ما هو الوصف الصحيح لـ«المخطط الهيكلي (Wireframe)»؟", "o": ["مخطط أولي لتحديد أماكن العناصر وأولوياتها بتفاصيل بصرية قليلة قبل التصميم النهائي.", "تصميم نهائي مدمج بالرسومات والصور عالية الدقة.", "ملف برمجي لتنفيذ عمليات الدفع الإلكتروني.", "أداة اختبار سرعة تصفح الإنترنت عبر الجوال."], "a": 0}, {"q": "ما هو الغرض من تطبيق مبدأ «التباين (Contrast)» في تصميم صفحات الويب؟", "o": ["جعل العناوين واضحة وإبراز العناصر المهمة فورًا.", "توحيد خط ولون العناوين في كل الصفحات.", "تجميع العناصر المرتبطة قريبة من بعضها.", "محاذاة النصوص وفق خط أساس مشترك."], "a": 0}, {"q": "أي مما يأتي يمثل المفهوم الدقيق للتصميم المتمحور حول المستخدم؟", "o": ["نهج يجعل فهم المستخدمين واحتياجاتهم وسياق استخدامهم أساسًا لقرارات التصميم.", "إعطاء الأولوية لراحة منشئ الموقع ومطوريه.", "الاعتماد المطلق على ذوق المصمم الفردي.", "تخطي مرحلة تقييم ومراجعة الموقع مع المستخدمين الفعليين."], "a": 0}, {"q": "ما هي الفائدة الأساسية من استخدام «شخصية المستخدم (Persona)» في مشاريع الويب؟", "o": ["مساعدة الفريق على مناقشة احتياجات نمط من المستخدمين بدل الافتراضات الشخصية.", "زيادة عدد زوار الموقع عبر محركات البحث.", "تقليل حجم ملفات الصور والوسائط في الصفحة.", "تسريع تحميل صفحات الويب على الأجهزة الذكية."], "a": 0}, {"q": "أي من المبادئ الأربعة للتصميم يعني بمحاذاة مواضع العناصر إلى خط أساس مشترك لمنح الشاشة نظامًا؟", "o": ["التباين.", "التكرار.", "المحاذاة.", "التقارب."], "a": 2}, {"q": "ماذا يفعل مبدأ «التكرار (Repetition)» في تصميم صفحات الموقع الإلكتروني؟", "o": ["يكرر خصائص معينة كاللون والحجم والخط لتحقيق الاتساق ومساعدة المستخدم على التنقل دون تشتت.", "يجمع العناصر المرتبطة ببعضها في مكان واحد.", "يبرز العناصر المهمة عبر إيجاد فروق بصرية واضحة.", "يحدد أماكن العناصر وأولوياتها بمعزل عن التصميم البصري."], "a": 0}, {"q": "ما هو الهدف من دراسة «قابلية الاستخدام (Usability)» و«إمكانية الوصول (Accessibility)»؟", "o": ["قياس سرعة أداء الخادم التقني.", "تحسين سهولة وفاعلية إنجاز المهمة وتمكين ذوي الإعاقة من استخدام الموقع بفاعلية.", "تقليل تكلفة شراء النطاقات والاستضافة.", "تصميم الأكواد البرمجية للغات الخلفية."], "a": 1}, {"q": "ما هو المبدأ التصميمي المسؤول عن تجميع المعلومات المرتبطة (كصور المنتجات وأسعارها) قريبة من بعضها؟", "o": ["التقارب", "التباين", "التكرار", "المحاذاة"], "a": 0}, {"q": "ماذا يُقصد بمفهوم «التصميم المتمحور حول المستخدم (UCD)»؟", "o": ["نهج تصميم يجعل فهم المستخدمين واحتياجاتهم وسياق استخدامهم أساسًا لقرارات التصميم.", "طريقة لبرمجة قواعد البيانات بأسلوب متقدم.", "تصميم واجهات تعتمد بالكامل على الحدس الشخصي للمطور.", "أداة لتقييم أخطاء الشبكات والاتصال بالإنترنت."], "a": 0}, {"q": "ما هو السبب الرئيسي لتأجيل اختيار الألوان والخطوط والزخارف لحين الانتهاء من إعداد «المخطط الهيكلي»؟", "o": ["لمنع انحراف النقاشات نحو التفضيلات الشخصية للمظهر وتسهيل اتفاق أصحاب المصلحة على بنية المعلومات.", "لزيادة سرعة معالجة الرسوميات في متصفح المستخدم.", "لتقليل مساحة تخزين الموقع على الخادم.", "لتجنب استخدام لغات البرمجة الحديثة."], "a": 0}, {"q": "أي من الخيارات التالية يُعد التطبيق الصحيح لمبدأ «المحاذاة» في النصوص العربية؟", "o": ["جعل اتجاه النص الأساسي من اليمين إلى اليسار وفق قواعد متسقة.", "جعل اتجاه النص من اليسار إلى اليمين حصرًا.", "توزيع الكلمات بشكل عشوائي في أركان الشاشة.", "إخفاء النصوص داخل قوائم منسدلة معقدة."], "a": 0}, {"q": "ما الذي يبدأ منه تصميم الويب الجيد وفق الدرس؟", "o": ["اختيار الألوان والزخارف أولًا", "كتابة كود الخادم أولًا", "زيادة سرعة الاستضافة", "فهم المستخدم واحتياجاته وسياق استخدامه"], "a": 3}, {"q": "بماذا تساعد شخصية المستخدم الفريق؟", "o": ["زيادة عدد الزوار من محركات البحث", "مناقشة احتياجات نمط من المستخدمين بدل الافتراضات الشخصية", "تقليل حجم ملفات الصور", "تسريع تحميل الصفحات"], "a": 1}, {"q": "هل شخصية المستخدم خطوة إلزامية في كل مشروع وفق الدرس؟", "o": ["لا، ليست خطوة إلزامية في كل مشروع", "نعم، إلزامية في كل مشروع بلا استثناء", "نعم، ولا يصح التصميم بدونها أبدًا", "لا، ولا تُستخدم في أي مشروع"], "a": 0}, {"q": "ما وظيفة المخطط الهيكلي (Wireframe) وفق الدرس؟", "o": ["اختيار الألوان والخطوط النهائية", "قياس سرعة تحميل الصفحة", "تحديد أماكن العناصر وأولوياتها", "كتابة أكواد الدفع الإلكتروني"], "a": 2}, {"q": "لماذا يستخدم المخطط الهيكلي تفاصيل بصرية قليلة غالبًا؟", "o": ["لتقليل حجم الملفات", "لأن الألوان غير متاحة في البرامج", "لإخفاء المحتوى عن المستخدم", "حتى يتركز الفريق على البنية قبل التصميم البصري النهائي"], "a": 3}, {"q": "ماذا يذكر الدرس عن مبادئ CRAP الأربعة وعلاقتها بمعايير قابلية الاستخدام وإمكانية الوصول؟", "o": ["تحل محل تلك المعايير بالكامل", "تنظم الشكل لكنها لا تحل محل تلك المعايير", "تلغي الحاجة إلى اختبار المستخدمين", "تغني عن إمكانية الوصول"], "a": 1}, {"q": "ما الغرض من مبدأ التباين وفق جدول مبادئ CRAP؟", "o": ["إبراز أهم العناصر فورًا", "تجميع المعلومات المرتبطة", "محاذاة العناصر إلى خط أساس", "تكرار الخصائص في التصميم"], "a": 0}, {"q": "ماذا يعني مبدأ المحاذاة وفق جدول مبادئ CRAP؟", "o": ["تجميع المعلومات المرتبطة قريبة", "إبراز أهم العناصر فورًا", "محاذاة موضع كل عنصر إلى خط أساس مشترك", "تكرار اللون والحجم والخط"], "a": 2}, {"q": "بماذا يبدأ التصميم المتمحور حول المستخدم (UCD)؟", "o": ["باختيار الألوان والزخارف", "بكتابة قواعد البيانات", "بقياس سرعة الخادم", "بما يحتاجه المستخدم والمهمة التي يريد إنجازها والظروف التي سيستخدم فيها الموقع"], "a": 3}, {"q": "بعد تصميم الحل واختباره مع المستخدمين، ماذا يفعل الفريق في نهج UCD؟", "o": ["ينهي المشروع فورًا", "يكرر التحسين", "يحذف شخصية المستخدم", "يستغني عن الاختبار"], "a": 1}, {"q": "ماذا تعني إمكانية الوصول الرقمي؟", "o": ["تمكين الأشخاص ذوي الإعاقة من استخدام الموقع والتفاعل معه", "تسريع تحميل الموقع", "تقليل حجم الصور", "إتاحة الموقع على الأجهزة القديمة فقط"], "a": 0}, {"q": "في المثال المحلول بالدرس، عبارة «شخصية المستخدم تمثيل لنمط من المستخدمين يستند قدر الإمكان إلى بحث أو بيانات عن أهدافهم واحتياجاتهم» حُكم عليها بأنها:", "o": ["خاطئة (×)", "صحيحة جزئيًا", "صحيحة (ص)", "لا يمكن الحكم عليها"], "a": 2}, {"q": "في المثال المحلول بالدرس، عبارة «المخطط الهيكلي هو مخطط لتحديد مكان وأولوية المعلومات، دون تضمين الألوان أو الزخارف التصميمية» حُكم عليها بأنها:", "o": ["خاطئة (×)", "صحيحة جزئيًا", "لا يمكن الحكم عليها", "صحيحة (ص)"], "a": 3}, {"q": "في المثال المحلول بالدرس، رُبط «إبراز المعلومات المهمة والإشارة بصريًا إلى الأولوية» بأي مبدأ؟", "o": ["التكرار", "التباين", "المحاذاة", "التقارب"], "a": 1}, {"q": "في المثال المحلول بالدرس، رُبط «تجميع المعلومات المرتبطة قريبة من بعضها» بأي مبدأ؟", "o": ["التقارب", "التباين", "التكرار", "المحاذاة"], "a": 0}, {"q": "وفق إجابة السؤال الرئيسي، على ماذا تُبنى شخصية المستخدم؟", "o": ["على ذوق المصمم", "على سرعة الخادم", "على بحث أو بيانات لتلخيص نوع من المستخدمين", "على عدد صفحات الموقع"], "a": 2}, {"q": "وفق إجابة السؤال الرئيسي، ما وظيفة المخطط الهيكلي في تسلسل التصميم؟", "o": ["اختيار الألوان النهائية", "قياس الأداء التقني", "كتابة الأكواد الخلفية", "تحديد أماكن العناصر وأولوياتها"], "a": 3}, {"q": "وفق إجابة السؤال الرئيسي، هل تكفي المبادئ البصرية وحدها لتحقيق قابلية الاستخدام وإمكانية الوصول؟", "o": ["نعم، تكفي وحدها", "لا، فهما يحتاجان اختبارًا ومعايير مناسبة", "نعم، إذا كُررت في كل صفحة", "لا، ولا يمكن تحقيقهما أبدًا"], "a": 1}, {"q": "في تطبيق «طبق ما تعلمته» (مدرسة تريد إعادة تصميم صفحة نتائجها)، طُلب تحديد شخصية المستخدم ومبدأ واحد من CRAP وبيان:", "o": ["ما الذي يحسنه كل منها", "تكلفة تنفيذ كل منها", "عدد صفحات الموقع", "سرعة الخادم المطلوبة"], "a": 0}, {"q": "وفق خلاصة الدرس، ماذا يمثل UCD في تسلسل التصميم؟", "o": ["اختيار الألوان", "قياس السرعة", "قرارك لصالح المستخدم", "ترتيب الصفحات"], "a": 2}]};</script>
+<script>
+(function(){
+  var D=window.QZ, n=D.items.length, i=0, correct=0, answered=0, locked=false;
+  var elNum=document.getElementById('qNum'), elQ=document.getElementById('qText'),
+      elOpts=document.getElementById('qOpts'), elFb=document.getElementById('qFb'),
+      elNext=document.getElementById('qNext'), elCard=document.getElementById('card'),
+      elEnd=document.getElementById('end'), elProg=document.getElementById('progFill'),
+      elScore=document.getElementById('score'), elEndBig=document.getElementById('endBig'),
+      elEndMsg=document.getElementById('endMsg'), elRetry=document.getElementById('retry'),
+      sBtn=document.getElementById('soundBtn');
+  var L=['أ','ب','ج','د'];
+  var soundOn=true;
+  try{ var s=localStorage.getItem('yrm-quiz-sound'); if(s==='off') soundOn=false; }catch(e){}
+  var auR=new Audio('../assets/audio/right.mp3'); var auW=new Audio('../assets/audio/wrong.mp3');
+  auR.preload='auto'; auW.preload='auto'; auR.volume=0.85; auW.volume=0.7;
+  function paintSound(){ sBtn.setAttribute('aria-pressed',soundOn?'true':'false'); sBtn.textContent=soundOn?'الصوت شغال':'الصوت مقفول'; }
+  paintSound();
+  sBtn.addEventListener('click',function(){ soundOn=!soundOn; try{localStorage.setItem('yrm-quiz-sound',soundOn?'on':'off');}catch(e){} paintSound(); });
+  function play(a){ if(!soundOn) return; try{ a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  function scoreText(){ elScore.textContent = answered ? (correct+' صح من '+answered) : (n+' سؤال'); }
+
+  function render(){
+    locked=false;
+    var it=D.items[i];
+    elNum.innerHTML='<b>'+(i+1)+'</b><span>سؤال '+(i+1)+' من '+n+'</span>';
+    elQ.textContent=it.q;
+    elOpts.innerHTML='';
+    it.o.forEach(function(txt,k){
+      var li=document.createElement('li');
+      var b=document.createElement('button');
+      b.type='button'; b.className='qz-opt'; b.setAttribute('data-k',k);
+      b.innerHTML='<span class="qz-opt__l">'+L[k]+'</span><span>'+escapeHtml(txt)+'</span>';
+      b.addEventListener('click',function(){ answer(k,b); });
+      li.appendChild(b); elOpts.appendChild(li);
+    });
+    elFb.className='qz-fb'; elFb.textContent='';
+    elNext.className='qz-next';
+    elNext.textContent = (i===n-1) ? 'شوف النتيجة' : 'السؤال التالي';
+    elCard.style.display='';
+    elEnd.className='qz-end';
+    elProg.style.width=((i)/n*100).toFixed(2)+'%';
+    scoreText();
+  }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function answer(k,btn){
+    if(locked) return; locked=true; answered++;
+    var it=D.items[i], ok=(k===it.a);
+    if(ok){ correct++; }
+    Array.prototype.forEach.call(elOpts.querySelectorAll('.qz-opt'),function(b){
+      b.disabled=true;
+      var kk=Number(b.getAttribute('data-k'));
+      if(kk===it.a) b.classList.add('is-ok');
+      if(kk===k && !ok) b.classList.add('is-bad');
+    });
+    if(ok){ elFb.className='qz-fb on ok'; elFb.textContent='إجابة صح ✓'; play(auR); }
+    else { elFb.className='qz-fb on bad'; elFb.textContent='الإجابة الصح: '+L[it.a]; play(auW); }
+    elNext.className='qz-next on';
+    scoreText();
+    elProg.style.width=((i+1)/n*100).toFixed(2)+'%';
+  }
+
+  elNext.addEventListener('click',function(){
+    if(i===n-1){ finish(); return; }
+    i++; render(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  function finish(){
+    elCard.style.display='none';
+    var pct=Math.round(correct/n*100), msg;
+    if(pct>=90) msg='ممتاز، إنت ماسك الدرس كويس.';
+    else if(pct>=75) msg='كويس جدًا، راجع الأسئلة اللي غلطت فيها وبقى تمام.';
+    else if(pct>=50) msg='نص الطريق. راجع الدرس تاني وجرّب الاختبار من جديد.';
+    else msg='محتاج ترجع للدرس تاني، وبعدها جرّب الاختبار من أول.';
+    elEndBig.textContent=correct;
+    elEndMsg.textContent=msg+' · '+pct+'٪';
+    elEnd.className='qz-end on';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  elRetry.addEventListener('click',function(){ i=0; correct=0; answered=0; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  render();
+})();
+</script>
+</body>
+</html>

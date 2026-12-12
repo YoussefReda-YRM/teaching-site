@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تقنيات التشفير والمصادقة · اختبار الدرس 2-1</title>
+<meta name="description" content="اختبار قصير على درس تقنيات التشفير والمصادقة: 40 سؤال اختيار من متعدد بتصحيح فوري." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/fonts/fonts.css" />
+<style>
+:root{--bg:#FDFCFB;--bg-tint:#FBF5EF;--ink:#1A1714;--ink-2:#666158;--ink-3:#8A8378;--line:rgba(26,23,20,.11);--card:#FFFFFF;--accent:#D66016;--accent-dark:#B44E0E;--accent-soft:rgba(214,96,22,.08);--ok:#1E7A46;--ok-soft:rgba(30,122,70,.10);--bad:#C0342B;--bad-soft:rgba(192,52,43,.09);--teal:#0E7268;--r-md:10px;--r-lg:14px;--pill:999px;--shadow-sm:0 1px 2px rgba(26,23,20,.05),0 2px 8px rgba(26,23,20,.04)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.85;direction:rtl}
+a{color:inherit}
+.qz-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(253,252,251,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.qz-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:var(--pill);background:var(--ink);color:#fff}
+.qz-code{font-size:12.5px;font-weight:700;color:var(--teal);background:rgba(14,114,104,.09);border-radius:var(--pill);padding:4px 10px}
+.qz-score{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.qz-sound{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:var(--pill);padding:7px 11px;cursor:pointer}
+.qz-sound[aria-pressed="false"]{color:var(--ink-3);border-style:dashed}
+.qz-wrap{max-width:680px;margin:0 auto;padding:18px 14px 56px}
+.qz-kicker{font-size:12px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{font-size:22px;font-weight:700;line-height:1.55;margin:0 0 6px}
+.qz-sub{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.qz-prog{height:6px;background:rgba(26,23,20,.08);border-radius:var(--pill);overflow:hidden;margin:0 0 18px}
+.qz-prog__fill{height:100%;width:0;background:var(--accent);border-radius:var(--pill);transition:width .25s ease}
+.qz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px 14px 18px}
+.qz-num{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 10px}
+.qz-num b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px}
+.qz-q{font-size:17px;font-weight:600;line-height:1.75;margin:0 0 14px}
+.qz-opts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.qz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.qz-opt:active{transform:translateY(1px)}
+.qz-opt__l{flex:0 0 auto;font-weight:700;color:var(--ink-3);min-width:18px}
+.qz-opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qz-opt.is-ok .qz-opt__l{color:var(--ok)}
+.qz-opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.qz-opt.is-bad .qz-opt__l{color:var(--bad)}
+.qz-opt:disabled{cursor:default;opacity:1}
+.qz-fb{display:none;margin:14px 0 0;font-size:14.5px;font-weight:700}
+.qz-fb.on{display:block}
+.qz-fb.ok{color:var(--ok)}
+.qz-fb.bad{color:var(--bad)}
+.qz-next{display:none;width:100%;margin:14px 0 0;font-family:inherit;font-size:15.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:var(--pill);padding:13px 18px;cursor:pointer}
+.qz-next.on{display:block}
+.qz-next:active{background:var(--accent-dark)}
+.qz-end{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:22px 16px;text-align:center}
+.qz-end.on{display:block}
+.qz-end__k{font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.qz-end__big{font-size:44px;font-weight:700;line-height:1.2;margin:0}
+.qz-end__of{font-size:14px;color:var(--ink-2);margin:4px 0 10px}
+.qz-end__msg{font-size:15px;margin:0 0 16px}
+.qz-end__btns{display:grid;gap:9px}
+.qz-btn{display:block;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;text-align:center;border-radius:var(--pill);padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.qz-btn--ghost{background:transparent;color:var(--ink)}
+.qz-nav{display:flex;gap:8px;justify-content:space-between;margin:22px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.qz-nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.qz-foot{margin:18px 0 0;font-size:12px;color:var(--ink-3);text-align:center}
+@media (min-width:700px){h1{font-size:26px}.qz-q{font-size:18px}.qz-card{padding:22px 20px 24px}}
+</style>
+</head>
+<body>
+<header class="qz-bar">
+  <a class="qz-back" href="../index.html#quiz">الموقع</a>
+  <span class="qz-code">2-1</span>
+  <span class="qz-score" id="score"></span>
+  <button class="qz-sound" id="soundBtn" type="button" aria-pressed="true">الصوت شغال</button>
+</header>
+<main class="qz-wrap">
+  <p class="qz-kicker">بنك الأسئلة · الصف الثاني الثانوي</p>
+  <h1>تقنيات التشفير والمصادقة</h1>
+  <p class="qz-sub">40 سؤال اختيار من متعدد · تصحيح فوري</p>
+  <div class="qz-prog" role="progressbar" aria-label="تقدم الاختبار"><div class="qz-prog__fill" id="progFill"></div></div>
+
+  <section class="qz-card" id="card">
+    <p class="qz-num" id="qNum"></p>
+    <p class="qz-q" id="qText"></p>
+    <ul class="qz-opts" id="qOpts"></ul>
+    <p class="qz-fb" id="qFb" aria-live="polite"></p>
+    <button class="qz-next" id="qNext" type="button">السؤال التالي</button>
+  </section>
+
+  <section class="qz-end" id="end" aria-live="polite">
+    <p class="qz-end__k">نتيجتك في الدرس</p>
+    <p class="qz-end__big" id="endBig">0</p>
+    <p class="qz-end__of">من 40 سؤال</p>
+    <p class="qz-end__msg" id="endMsg"></p>
+    <div class="qz-end__btns">
+      <button class="qz-btn" id="retry" type="button">جرّب تاني</button>
+      <a class="qz-btn qz-btn--ghost" href="../index.html#quiz">اختبار درس تاني</a>
+    </div>
+  </section>
+
+  <nav class="qz-nav"><a href="lesson-1-4.html">→ الدرس السابق: القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</a><a href="lesson-2-2.html">الدرس اللي بعده: تصميم أمان الشبكات ←</a></nav>
+  <p class="qz-foot">يوسف رضا · مهندس برمجة وذكاء اصطناعي</p>
+</main>
+<script>window.QZ={"lesson": "2-1", "title": "تقنيات التشفير والمصادقة", "items": [{"q": "أي من التقنيات التالية يُستخدم أساسًا لتشفير بيانات الجلسة بسرعة وكفاءة عالية بعد اكتمال عملية المصافحة واتفاق الأمان؟", "o": ["التشفير بالمفتاح العام", "التشفير المتماثل", "التوقيع الرقمي", "الشهادة الرقمية"], "a": 1}, {"q": "ما ذا تسمى الخطوات الخاصة بإنشاء الاتصال الآمن والتحقق من هوية الخادم واسم النطاق عبر بروتوكول HTTPS؟", "o": ["مصافحة TLS", "التوقيع الرقمي", "المصادقة الثنائية", "التشفير المتماثل"], "a": 0}, {"q": "أي من الخيارات التالية يمثل عاملين من فئتين مختلفتين تمامًا (المعرفة والحيازة) يُستخدمان في المصادقة الثنائية للخدمات المصرفية؟", "o": ["كلمة مرور + كلمة مرور ثانية نصية", "كلمة مرور + كلمة مرور لمرة واحدة (OTP)", "بصمة الإصبع + التعرف على الوجه", "بطاقة هوية ورقية + اسم المستخدم فقط"], "a": 1}, {"q": "ماذا يُقصد بمصطلح المصادقة متعددة العوامل (MFA)؟", "o": ["استخدام كلمة مرور واحدة قوية ومعقدة للغاية", "استخدام عاملين أو أكثر من فئات مختلفة مثل المعرفة والحيازة والسمات الحيوية", "الاعتماد حصرًا على بصمة الإصبع فقط لتسجيل الدخول", "استخدام عنوان البريد الإلكتروني مع كلمة المرور التقليدية"], "a": 1}, {"q": "ما هي التقنية التي تساعد المتصفح على التحقق من هوية الخادم وارتباط الشهادة باسم النطاق الذي يتصل به؟", "o": ["التشفير المتماثل", "التوقيع الرقمي", "الشهادة الرقمية", "المصادقة الثنائية"], "a": 2}, {"q": "أي من التقنيات الآتية تكشف التلاعب وانتحال الشخصية وتوفر دليلًا يدعم عدم التنصل؟", "o": ["التشفير المتماثل", "التوقيع الرقمي", "مصافحة TLS", "المصادقة الثنائية"], "a": 1}, {"q": "أي من التقنيات التالية تمنع قراءة محتوى الاتصال من قبل أطراف ثالثة أثناء نقل البيانات عبر الشبكة؟", "o": ["التشفير (بالمفتاح المتماثل، المفتاح العام)", "التوقيع الرقمي", "المصادقة الثنائية (2FA)", "الشهادة الرقمية"], "a": 0}, {"q": "من بين الخيارات التالية، أي خيار يُعد مثالًا خاطئًا للمصادقة الثنائية لأنه يعتمد على نفس فئة العامل (المعرفة)؟", "o": ["كلمة مرور + كلمة مرور واحدة ترسل للهاتف", "كلمة مرور + بصمة الإصبع", "كلمة مرور + كلمة مرور ثانية", "كلمة مرور + رمز من تطبيق مصادقة"], "a": 2}, {"q": "بروتوكول HTTP منقول عبر اتصال TLS مؤمن يوفر سرية البيانات وسلامتها أثناء النقل يُعرف بـ:", "o": ["HTTPS", "FTP", "SMTP", "DNS"], "a": 0}, {"q": "استخدام عاملين مستقلين من فئتين مختلفتين لإثبات الهوية يُعرف بـ:", "o": ["التشفير المتماثل", "المصادقة الثنائية (2FA)", "التوقيع الرقمي", "الشهادة الرقمية"], "a": 1}, {"q": "تقنية تكشف التلاعب وانتحال الشخصية وتوفر دليلًا يدعم عدم التنصل هي:", "o": ["التوقيع الرقمي", "التشفير بالمفتاح العام", "مصافحة TLS", "الحوسبة السحابية"], "a": 0}, {"q": "أي من الخيارات الآتية يمثل فئات عوامل المصادقة متعددة العوامل (MFA) بدقة؟", "o": ["المعرفة والحيازة والسمات الحيوية", "السرعة والكفاءة والتكلفة", "الاتصال اللاسلكي والشبكة المحلية والسحابة", "المفتاح العام والمفتاح الخاص وكلمة المرور"], "a": 0}, {"q": "زوج من المفاتيح المرتبطة يتكون من مفتاح عام ومفتاح خاص يُستخدم في التشفير لتأمين الاتصال هو:", "o": ["التشفير بالمفتاح العام", "التشفير المتماثل", "الكيوبت الكمومي", "البت الكلاسيكي"], "a": 0}, {"q": "خدمة أو نظام يساعد المتصفح على التحقق من هوية الخادم ومن مطابقة اسم النطاق للشهادة الرقمية:", "o": ["التوقيع الرقمي", "الشهادة الرقمية", "التشفير المتماثل", "المصادقة الثنائية"], "a": 1}, {"q": "أي من الخيارات التالية يعد مثالًا صحيحًا لعامل «الحيازة» في المصادقة الثنائية؟", "o": ["معرفة السؤال السري", "كلمة مرور لمرة واحدة مرسلة للهاتف أو بطاقة ذكية", "بصمة الإصبع الخاصة بالمستخدم", "التعرف على ملامح الوجه"], "a": 1}, {"q": "تركيبات الأمان في المتاجر الإلكترونية تضمن حماية التسجيل والدفع من خلال:", "o": ["الاعتماد على تقنية واحدة فقط لسرعة التنفيذ", "الجمع بين التشفير والشهادات والتوقيعات والمصادقة الثنائية لتقليل المخاطر المتعددة", "إلغاء استخدام كلمات المرور نهائيًا", "الاكتفاء بالتشفير المتماثل دون أي مصادقة"], "a": 1}, {"q": "خطوات إنشاء الاتصال الآمن والاتفاق على أسرار مشتركة تشتق منها مفاتيح الجلسة تسمى:", "o": ["مصافحة TLS", "التشفير المتماثل", "التوقيع الرقمي", "الشهادة الرقمية"], "a": 0}, {"q": "استخدام عاملين أو أكثر من فئات مختلفة لإثبات الهوية (مثل المعرفة والحيازة والسمات الحيوية) يسمى:", "o": ["المصادقة متعددة العوامل (MFA)", "التشفير بالمفتاح العام", "مصافحة TLS", "التشفير المتماثل"], "a": 0}, {"q": "أي مما يلي يُعد مثالًا على عامل «السمات الحيوية» في المصادقة؟", "o": ["كلمة المرور النصية", "بصمة الإصبع أو التعرف على الوجه", "بطاقة الصراف الآلي", "رمز التحقق عبر الرسائل القصيرة"], "a": 1}, {"q": "الاتصال والخدمات الآمنة عبر الإنترنت تعتمد بشكل أساسي على:", "o": ["تقنية واحدة فريدة ومطلقة", "الجمع بين التشفير والمصادقة والشهادات والتوقيعات الرقمية", "إلغاء استخدام المفاتيح العامة والخاصة", "استخدام كلمات المرور البسيطة فقط"], "a": 1}, {"q": "ما السؤال الرئيسي الذي تبدأ به الوحدة الثانية في كتاب الشرح؟", "o": ["ما الطريقة المثلى لإدارة كلمات المرور على الورق؟", "كيف تُبنى واجهات المواقع باستخدام HTML وCSS؟", "كيف تعمل تقنيات التشفير والمصادقة معًا للحفاظ على أمان الاتصال والخدمات عبر الإنترنت؟", "كيف يمكن تصميم شبكة محلية سريعة بأقل تكلفة؟"], "a": 2}, {"q": "ما المراحل الثلاث لتبادل البيانات في اتصال HTTPS بحسب جدول ص32؟", "o": ["ضغط البيانات ثم إرسالها ثم حذفها", "التشفير ثم المصادقة ثم قطع الاتصال", "مصافحة TLS للتحقق من الشهادة، ثم مصافحة TLS لاتفاق مفاتيح الجلسة، ثم تبادل البيانات", "إنشاء الحساب ثم تسجيل الدخول ثم تسجيل الخروج"], "a": 2}, {"q": "لماذا يُستخدم التشفير المتماثل للبيانات بعد انتهاء المصافحة بدلًا من التشفير بالمفتاح العام؟", "o": ["لأنه يمنع استخدام كلمات المرور", "لأنه يحمي البيانات بسرعة وكفاءة", "لأنه يجعل الاتصال أبطأ وأكثر أمانًا", "لأنه يلغي الحاجة إلى الشهادة الرقمية"], "a": 1}, {"q": "لماذا لا تُعد كلمة مرور مع كلمة مرور ثانية مصادقة ثنائية؟", "o": ["لأنهما معًا من عامل المعرفة فقط، فيكون ذلك مصادقة متعددة الخطوات", "لأنهما لا تُخزنان في الخادم", "لأن المصادقة الثنائية تخص الهواتف فقط", "لأن كلمة المرور الثانية أقصر"], "a": 0}, {"q": "في مثال الدخول إلى مبنى مؤمّن بكتاب الشرح، ما العاملان المستخدمان؟", "o": ["كلمة مرور + رمز بالرسائل القصيرة", "سؤال سري + اسم المستخدم", "بطاقة دخول (الحيازة) + بصمة إصبع (السمات الحيوية)", "بصمة إصبع + التعرف على الوجه"], "a": 2}, {"q": "في مصافحة TLS، أي طرف يرسل الشهادة الرقمية إلى الآخر؟", "o": ["الخادم يرسل شهادته الرقمية إلى المتصفح", "لا تُرسل شهادة في HTTPS", "مزود الإنترنت يرسل الشهادة", "المتصفح يرسل شهادته إلى الخادم"], "a": 0}, {"q": "ما الذي يتحقق منه المتصفح في شهادة الخادم أثناء المصافحة؟", "o": ["عدد زوار الموقع", "نوع الخادم ولون الواجهة", "صلاحيتها وملاءمتها لاسم الموقع الذي يتصل به", "سرعة الاستجابة وحجم البيانات"], "a": 2}, {"q": "إذا عُدّلت البيانات أثناء الاتصال، فأي تقنية تكشف ذلك؟", "o": ["كلمة مرور لمرة واحدة", "الشهادة الرقمية وحدها", "التشفير المتماثل وحده", "التوقيع الرقمي"], "a": 3}, {"q": "ماذا يعني أن التوقيع الرقمي يوفر دليلًا يدعم «عدم التنصل»؟", "o": ["أن تُحذف الرسائل بعد قراءتها", "أن يكون لدى الطرف دليل يمنعه من إنكار أنه أرسل البيانات", "أن الموقع يعمل دون انقطاع", "أن يُمنع المستخدم من تغيير كلمة المرور"], "a": 1}, {"q": "إذا تسربت كلمة المرور، لماذا يظل العامل الثاني مفيدًا؟", "o": ["لأن المهاجم لا يملك العامل الثاني المطلوب من فئة أخرى", "لأنه يلغي الحاجة إلى الشهادة الرقمية", "لأنه يغيّر كلمة المرور تلقائيًا", "لأنه يوقف الاتصال بالإنترنت"], "a": 0}, {"q": "يتكون زوج المفاتيح في التشفير بالمفتاح العام من:", "o": ["مفتاحين خاصين", "مفتاح عام ومفتاح خاص", "مفتاحين عامين", "كلمة مرور ورمز تحقق"], "a": 1}, {"q": "أي مما يلي يُعد خطرًا لا يكفي التشفير وحده لمعالجته؟", "o": ["ارتفاع استهلاك البطارية", "بطء سرعة الاتصال", "انتحال هوية الموقع الذي يتصل به المستخدم", "كبر حجم الخط في الصفحة"], "a": 2}, {"q": "ما الذي يجمع بينه متجر إلكتروني آمن عند التسجيل والدفع بحسب مثال ص34؟", "o": ["الشهادة الرقمية فقط", "كلمة مرور قوية فقط", "التشفير المتماثل فقط", "التشفير والشهادات والتوقيعات والمصادقة الثنائية معًا"], "a": 3}, {"q": "ما الذي تخلص إليه الوحدة عن طريقة حفظ الخدمات لأمانها؟", "o": ["تكديس التشفير والشهادات والتوقيعات والمصادقة الثنائية (2FA)", "الاعتماد على تقنية واحدة قوية", "الاعتماد على الشهادات وحدها", "إلغاء المصادقة لتسهيل الاستخدام"], "a": 0}, {"q": "في مصافحة TLS، ما الذي يتفق عليه الطرفان ويُشتق منه؟", "o": ["اسم مزود الاستضافة", "أسرار مشتركة تُشتق منها مفاتيح الجلسة", "قائمة بزوار الموقع", "حجم الصفحة النهائي"], "a": 1}, {"q": "أي مما يلي يمثل عاملًا من فئة «الحيازة» في تسجيل الدخول إلى وسائل التواصل بحسب جدول ص33؟", "o": ["بصمة الإصبع", "التعرف على الوجه", "كلمة المرور", "رمز المصادقة المرسل عبر الرسائل القصيرة SMS"], "a": 3}, {"q": "لماذا تُعد المصادقة خطوة سابقة ضرورية للتشفير المفيد في اتصال آمن؟", "o": ["لأن التشفير دون التأكد من هوية الطرف الآخر قد يحمي الاتصال مع طرف منتحل", "لأن المصادقة تغني عن الشهادة الرقمية", "لأن التشفير لا يعمل دون كلمة مرور", "لأن المصادقة تزيد سرعة التنزيل"], "a": 0}, {"q": "في مثال بوابة المدرسة الإلكترونية، ما الذي يُطلب من المهندس أن يوازن بينه؟", "o": ["عدد المعلمين وعدد الفصول", "سرعة الإنترنت وسعة التخزين فقط", "عدد الصفحات ولون الشعار", "سهولة الاستخدام للطلاب وأولياء الأمور مع حماية بياناتهم"], "a": 3}, {"q": "أي العبارات الآتية تعبر عن الفكرة الرئيسية للوحدة؟", "o": ["الأمان يعتمد على سرعة الاتصال", "الأمان يعتمد على طول كلمة المرور فقط", "الأمان يأتي من تقنية واحدة", "الأمان يأتي من الجمع بين عدة تقنيات تعالج تهديدات كثيرة في آن واحد"], "a": 3}, {"q": "ما الذي يوفره HTTPS أثناء نقل البيانات؟", "o": ["حذف الإعلانات", "سرية البيانات وسلامتها أثناء النقل", "زيادة سرعة الموقع", "ترتيب نتائج البحث"], "a": 1}]};</script>
+<script>
+(function(){
+  var D=window.QZ, n=D.items.length, i=0, correct=0, answered=0, locked=false;
+  var elNum=document.getElementById('qNum'), elQ=document.getElementById('qText'),
+      elOpts=document.getElementById('qOpts'), elFb=document.getElementById('qFb'),
+      elNext=document.getElementById('qNext'), elCard=document.getElementById('card'),
+      elEnd=document.getElementById('end'), elProg=document.getElementById('progFill'),
+      elScore=document.getElementById('score'), elEndBig=document.getElementById('endBig'),
+      elEndMsg=document.getElementById('endMsg'), elRetry=document.getElementById('retry'),
+      sBtn=document.getElementById('soundBtn');
+  var L=['أ','ب','ج','د'];
+  var soundOn=true;
+  try{ var s=localStorage.getItem('yrm-quiz-sound'); if(s==='off') soundOn=false; }catch(e){}
+  var auR=new Audio('../assets/audio/right.mp3'); var auW=new Audio('../assets/audio/wrong.mp3');
+  auR.preload='auto'; auW.preload='auto'; auR.volume=0.85; auW.volume=0.7;
+  function paintSound(){ sBtn.setAttribute('aria-pressed',soundOn?'true':'false'); sBtn.textContent=soundOn?'الصوت شغال':'الصوت مقفول'; }
+  paintSound();
+  sBtn.addEventListener('click',function(){ soundOn=!soundOn; try{localStorage.setItem('yrm-quiz-sound',soundOn?'on':'off');}catch(e){} paintSound(); });
+  function play(a){ if(!soundOn) return; try{ a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  function scoreText(){ elScore.textContent = answered ? (correct+' صح من '+answered) : (n+' سؤال'); }
+
+  function render(){
+    locked=false;
+    var it=D.items[i];
+    elNum.innerHTML='<b>'+(i+1)+'</b><span>سؤال '+(i+1)+' من '+n+'</span>';
+    elQ.textContent=it.q;
+    elOpts.innerHTML='';
+    it.o.forEach(function(txt,k){
+      var li=document.createElement('li');
+      var b=document.createElement('button');
+      b.type='button'; b.className='qz-opt'; b.setAttribute('data-k',k);
+      b.innerHTML='<span class="qz-opt__l">'+L[k]+'</span><span>'+escapeHtml(txt)+'</span>';
+      b.addEventListener('click',function(){ answer(k,b); });
+      li.appendChild(b); elOpts.appendChild(li);
+    });
+    elFb.className='qz-fb'; elFb.textContent='';
+    elNext.className='qz-next';
+    elNext.textContent = (i===n-1) ? 'شوف النتيجة' : 'السؤال التالي';
+    elCard.style.display='';
+    elEnd.className='qz-end';
+    elProg.style.width=((i)/n*100).toFixed(2)+'%';
+    scoreText();
+  }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function answer(k,btn){
+    if(locked) return; locked=true; answered++;
+    var it=D.items[i], ok=(k===it.a);
+    if(ok){ correct++; }
+    Array.prototype.forEach.call(elOpts.querySelectorAll('.qz-opt'),function(b){
+      b.disabled=true;
+      var kk=Number(b.getAttribute('data-k'));
+      if(kk===it.a) b.classList.add('is-ok');
+      if(kk===k && !ok) b.classList.add('is-bad');
+    });
+    if(ok){ elFb.className='qz-fb on ok'; elFb.textContent='إجابة صح ✓'; play(auR); }
+    else { elFb.className='qz-fb on bad'; elFb.textContent='الإجابة الصح: '+L[it.a]; play(auW); }
+    elNext.className='qz-next on';
+    scoreText();
+    elProg.style.width=((i+1)/n*100).toFixed(2)+'%';
+  }
+
+  elNext.addEventListener('click',function(){
+    if(i===n-1){ finish(); return; }
+    i++; render(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  function finish(){
+    elCard.style.display='none';
+    var pct=Math.round(correct/n*100), msg;
+    if(pct>=90) msg='ممتاز، إنت ماسك الدرس كويس.';
+    else if(pct>=75) msg='كويس جدًا، راجع الأسئلة اللي غلطت فيها وبقى تمام.';
+    else if(pct>=50) msg='نص الطريق. راجع الدرس تاني وجرّب الاختبار من جديد.';
+    else msg='محتاج ترجع للدرس تاني، وبعدها جرّب الاختبار من أول.';
+    elEndBig.textContent=correct;
+    elEndMsg.textContent=msg+' · '+pct+'٪';
+    elEnd.className='qz-end on';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  elRetry.addEventListener('click',function(){ i=0; correct=0; answered=0; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>خدمات الذكاء الاصطناعي اليومية واستخداماته في القطاعات · اختبار الدرس 1-3</title>
+<meta name="description" content="اختبار قصير على درس خدمات الذكاء الاصطناعي اليومية واستخداماته في القطاعات: 40 سؤال اختيار من متعدد بتصحيح فوري." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/fonts/fonts.css" />
+<style>
+:root{--bg:#FDFCFB;--bg-tint:#FBF5EF;--ink:#1A1714;--ink-2:#666158;--ink-3:#8A8378;--line:rgba(26,23,20,.11);--card:#FFFFFF;--accent:#D66016;--accent-dark:#B44E0E;--accent-soft:rgba(214,96,22,.08);--ok:#1E7A46;--ok-soft:rgba(30,122,70,.10);--bad:#C0342B;--bad-soft:rgba(192,52,43,.09);--teal:#0E7268;--r-md:10px;--r-lg:14px;--pill:999px;--shadow-sm:0 1px 2px rgba(26,23,20,.05),0 2px 8px rgba(26,23,20,.04)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.85;direction:rtl}
+a{color:inherit}
+.qz-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(253,252,251,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.qz-back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;border-radius:var(--pill);background:var(--ink);color:#fff}
+.qz-code{font-size:12.5px;font-weight:700;color:var(--teal);background:rgba(14,114,104,.09);border-radius:var(--pill);padding:4px 10px}
+.qz-score{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.qz-sound{font-family:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:var(--pill);padding:7px 11px;cursor:pointer}
+.qz-sound[aria-pressed="false"]{color:var(--ink-3);border-style:dashed}
+.qz-wrap{max-width:680px;margin:0 auto;padding:18px 14px 56px}
+.qz-kicker{font-size:12px;font-weight:700;color:var(--accent);margin:0 0 6px}
+h1{font-size:22px;font-weight:700;line-height:1.55;margin:0 0 6px}
+.qz-sub{font-size:13px;color:var(--ink-2);margin:0 0 12px}
+.qz-prog{height:6px;background:rgba(26,23,20,.08);border-radius:var(--pill);overflow:hidden;margin:0 0 18px}
+.qz-prog__fill{height:100%;width:0;background:var(--accent);border-radius:var(--pill);transition:width .25s ease}
+.qz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px 14px 18px}
+.qz-num{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 10px}
+.qz-num b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px}
+.qz-q{font-size:17px;font-weight:600;line-height:1.75;margin:0 0 14px}
+.qz-opts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.qz-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;font-family:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.qz-opt:active{transform:translateY(1px)}
+.qz-opt__l{flex:0 0 auto;font-weight:700;color:var(--ink-3);min-width:18px}
+.qz-opt.is-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qz-opt.is-ok .qz-opt__l{color:var(--ok)}
+.qz-opt.is-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.qz-opt.is-bad .qz-opt__l{color:var(--bad)}
+.qz-opt:disabled{cursor:default;opacity:1}
+.qz-fb{display:none;margin:14px 0 0;font-size:14.5px;font-weight:700}
+.qz-fb.on{display:block}
+.qz-fb.ok{color:var(--ok)}
+.qz-fb.bad{color:var(--bad)}
+.qz-next{display:none;width:100%;margin:14px 0 0;font-family:inherit;font-size:15.5px;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:var(--pill);padding:13px 18px;cursor:pointer}
+.qz-next.on{display:block}
+.qz-next:active{background:var(--accent-dark)}
+.qz-end{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:22px 16px;text-align:center}
+.qz-end.on{display:block}
+.qz-end__k{font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.qz-end__big{font-size:44px;font-weight:700;line-height:1.2;margin:0}
+.qz-end__of{font-size:14px;color:var(--ink-2);margin:4px 0 10px}
+.qz-end__msg{font-size:15px;margin:0 0 16px}
+.qz-end__btns{display:grid;gap:9px}
+.qz-btn{display:block;text-decoration:none;font-family:inherit;font-size:15px;font-weight:700;text-align:center;border-radius:var(--pill);padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.qz-btn--ghost{background:transparent;color:var(--ink)}
+.qz-nav{display:flex;gap:8px;justify-content:space-between;margin:22px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.qz-nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.qz-foot{margin:18px 0 0;font-size:12px;color:var(--ink-3);text-align:center}
+@media (min-width:700px){h1{font-size:26px}.qz-q{font-size:18px}.qz-card{padding:22px 20px 24px}}
+</style>
+</head>
+<body>
+<header class="qz-bar">
+  <a class="qz-back" href="../index.html#quiz">الموقع</a>
+  <span class="qz-code">1-3</span>
+  <span class="qz-score" id="score"></span>
+  <button class="qz-sound" id="soundBtn" type="button" aria-pressed="true">الصوت شغال</button>
+</header>
+<main class="qz-wrap">
+  <p class="qz-kicker">بنك الأسئلة · الصف الثاني الثانوي</p>
+  <h1>خدمات الذكاء الاصطناعي اليومية واستخداماته في القطاعات</h1>
+  <p class="qz-sub">40 سؤال اختيار من متعدد · تصحيح فوري</p>
+  <div class="qz-prog" role="progressbar" aria-label="تقدم الاختبار"><div class="qz-prog__fill" id="progFill"></div></div>
+
+  <section class="qz-card" id="card">
+    <p class="qz-num" id="qNum"></p>
+    <p class="qz-q" id="qText"></p>
+    <ul class="qz-opts" id="qOpts"></ul>
+    <p class="qz-fb" id="qFb" aria-live="polite"></p>
+    <button class="qz-next" id="qNext" type="button">السؤال التالي</button>
+  </section>
+
+  <section class="qz-end" id="end" aria-live="polite">
+    <p class="qz-end__k">نتيجتك في الدرس</p>
+    <p class="qz-end__big" id="endBig">0</p>
+    <p class="qz-end__of">من 40 سؤال</p>
+    <p class="qz-end__msg" id="endMsg"></p>
+    <div class="qz-end__btns">
+      <button class="qz-btn" id="retry" type="button">جرّب تاني</button>
+      <a class="qz-btn qz-btn--ghost" href="../index.html#quiz">اختبار درس تاني</a>
+    </div>
+  </section>
+
+  <nav class="qz-nav"><a href="lesson-1-2.html">→ الدرس السابق: كيف يعمل الذكاء الاصطناعي</a><a href="lesson-1-4.html">الدرس اللي بعده: القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي ←</a></nav>
+  <p class="qz-foot">يوسف رضا · مهندس برمجة وذكاء اصطناعي</p>
+</main>
+<script>window.QZ={"lesson": "1-3", "title": "خدمات الذكاء الاصطناعي اليومية واستخداماته في القطاعات", "items": [{"q": "أي من الخيارات التالية يُعد مثالًا على نظام يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات؟", "o": ["نظام التوصية", "المساعد الصوتي", "الترجمة الآلية", "التعرف على الوجه"], "a": 0}, {"q": "ما هي الخدمة التي تقوم بترجمة النص تلقائيًا إلى لغات مختلفة كما ورد في خدمات الذكاء الاصطناعي اليومية؟", "o": ["نظام التوصية", "المساعد الصوتي", "الترجمة الآلية", "التعرف على الوجه"], "a": 2}, {"q": "ما هو المصطلح الذي يشير إلى نظام الذكاء الاصطناعي الذي يتعرف على الصوت، وفهم الأوامر، وتنفيذها (مثل Siri ومساعد جوجل)؟", "o": ["نظام التوصية", "المساعد الصوتي", "الترجمة الآلية", "التعرف على الوجه"], "a": 1}, {"q": "أي من القطاعات الصناعية التالية ترتبط بمهمة «تحسين مسارات التوصيل»؟", "o": ["الرعاية الصحية", "الزراعة", "التصنيع", "الخدمات اللوجستية"], "a": 3}, {"q": "ما هي الصناعة التي تستخدم الذكاء الاصطناعي للكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي؟", "o": ["الرعاية الصحية", "الزراعة", "التصنيع", "الخدمات اللوجستية"], "a": 0}, {"q": "أي من الخيارات الآتية يمثل المهمة الرئيسية للذكاء الاصطناعي في قطاع الزراعة؟", "o": ["تحسين مسارات التوصيل", "التنبؤ بموعد الحصاد والكشف عن الآفات والأمراض", "فحص جودة المنتج والصيانة التنبؤية", "تحليل الصور الطبية واكتشاف الأدوية"], "a": 1}, {"q": "ما هو المصطلح الذي يصف توليد معلومات غير صحيحة أو غير مدعومة تبدو مقنعة من قبل الذكاء الاصطناعي؟", "o": ["مشكلة الصندوق الأسود", "الهلواسة", "التمييز أو التحيز", "بيانات التدريب غير الكافية"], "a": 1}, {"q": "ماذا يقصد بمشكلة «الصندوق الأسود» في سياق تطبيقات الذكاء الاصطناعي؟", "o": ["توليد معلومات غير صحيحة تبدو مقنعة للمستخدم", "عدم الوضوح حول كيفية توصل الذكاء الاصطناعي إلى حكمه أو قراره", "استخدام أعمال محمية بحقوق المؤلف كبيانات تدريب", "نقص بيانات التدريب أو عدم تمثيلها للواقع بدقة"], "a": 1}, {"q": "أي من الخدمات التالية تُستخدم لفتح الهاتف الذكي والكشف عن وجوه الأشخاص في الصور والتعرف عليها تلقائيًا؟", "o": ["نظام التوصية", "المساعد الصوتي", "الترجمة الآلية", "التعرف على الوجه"], "a": 3}, {"q": "ما هي التقنية المستخدمة في فحص جودة المنتج والتنبؤ بأعطال الآلات قبل وقوعها؟", "o": ["الذكاء الاصطناعي للتشخيص بالصور", "الذكاء الاصطناعي في التصنيع والصيانة التنبؤية", "الترجمة الآلية وشبكات التواصل", "نظم التوصية والمساعد الصوتي"], "a": 1}, {"q": "من ضمن احتياطات الاستخدام للذكاء الاصطناعي، ماذا تعني ظاهرة «الهلواسة»؟", "o": ["عدم معرفة كيف توصل النظام لقراره", "توليد معلومات غير صحيحة أو غير مدعومة تبدو مقنعة", "وجود تحيز في بيانات التدريب", "انتهاك حقوق المؤلف للبيانات"], "a": 1}, {"q": "أي من الآتي يُعد الوصف الصحيح لما يبرع فيه الذكاء الاصطناعي؟", "o": ["إيجاد وتصنيف الأنماط في البيانات المعقدة والاستدلال الاحتمالي", "اتخاذ الأحكام الأخلاقية المطلقة بدون بشر", "ضمان خلو المخرجات تمامًا من أي تحيز مستقبلي", "حفظ البيانات الشخصية وحمايتها بسرية تامة"], "a": 0}, {"q": "خدمة يومية تستخدم لفهم الكلام وتنفيذ الأوامر الصوتية مثل Siri ومساعد جوجل هي:", "o": ["نظام التوصية", "المساعد الصوتي", "الترجمة الآلية", "التعرف على الوجه"], "a": 1}, {"q": "قطاع صناعي يستخدم الذكاء الاصطناعي لتحسين مسارات التوصيل هو:", "o": ["الرعاية الصحية", "الزراعة", "التصنيع", "الخدمات اللوجستية"], "a": 3}, {"q": "ما هو المصطلح الذي يعبر عن عدم وضوح كيفية توصل الذكاء الاصطناعي إلى حكمه أو قراره؟", "o": ["الهلواسة", "مشكلة الصندوق الأسود", "التمييز أو التحيز", "الاستدلال الاحتمالي"], "a": 1}, {"q": "من ضمن المهام التي يجيدها الذكاء الاصطناعي:", "o": ["اتخاذ القرارات الأخلاقية المعقدة", "التعرف على الصور والأصوات والنصوص وتوليد المحتوى", "ضمان دقة النتائج المطلقة دون بيانات تدريب", "حماية الخصوصية الشخصية تلقائيًا"], "a": 1}, {"q": "نظام يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات في منصات مثل يوتيوب وأمازون يسمى:", "o": ["نظام التوصية", "المساعد الصوتي", "الترجمة الآلية", "التعرف على الوجه"], "a": 0}, {"q": "أي من الصناعات التالية تستخدم الذكاء الاصطناعي للتنبؤ بموعد الحصاد والكشف عن الآفات والأمراض؟", "o": ["الرعاية الصحية", "الزراعة", "التصنيع", "الخدمات اللوجستية"], "a": 1}, {"q": "القرارات ذات البعد الأخلاقي التي قد تؤدي إلى تمييز أو تحيز تُعد ضمن:", "o": ["ما يبرع فيه الذكاء الاصطناعي", "ما يتطلب الحذر عند استخدام الذكاء الاصطناعي", "المهارات الأساسية للتعلم العميق", "دور أنظمة التوصية اليومية"], "a": 1}, {"q": "يُعرف التحيز في أنظمة الذكاء الاصطناعي على أنه:", "o": ["نمط قد يؤدي إلى نتائج غير عادلة", "الهلواسة", "التراكب الكمي", "الاستدلال الاحتمالي"], "a": 0}, {"q": "أي مجموعة تمثل الخدمات اليومية الأربع التي يعرضها الدرس في خدمات الذكاء الاصطناعي اليومية؟", "o": ["أنظمة التوصية، والمساعدات الصوتية، والترجمة الآلية، والتعرف على الوجه", "أنظمة التوصية، والصيانة التنبؤية، والترجمة الآلية، والخدمات اللوجستية", "الترجمة الآلية، والرعاية الصحية، وأنظمة التوصية، والتحيز", "المساعدات الصوتية، والزراعة، والتعرف على الوجه، والتصنيع"], "a": 0}, {"q": "أي مجموعة تمثل القطاعات الصناعية التي يعرضها الدرس لاستخدامات الذكاء الاصطناعي؟", "o": ["الرعاية الصحية، والترجمة الآلية، والمساعدات الصوتية، والتصنيع", "التعليم، والسياحة، والرياضة، والإعلام", "الزراعة، وأنظمة التوصية، والخدمات اللوجستية، والتعرف على الوجه", "الرعاية الصحية، والزراعة، والتصنيع، والخدمات اللوجستية"], "a": 3}, {"q": "ماذا يعني «الاستدلال الاحتمالي» الذي يبرع فيه الذكاء الاصطناعي؟", "o": ["إصدار أحكام أخلاقية نهائية", "التنبؤ بنتائج محتملة استنادًا إلى الأنماط في البيانات", "تخزين البيانات الشخصية بسرية تامة", "ضمان صحة كل مخرج دون بيانات تدريب"], "a": 1}, {"q": "بحسب الدرس، ما الذي لا يضمنه الذكاء الاصطناعي حتى مع قدرته على إنتاج نتائج سريعة؟", "o": ["التعرف على الصور", "تصنيف النصوص", "صحة النتيجة أو عدالتها", "التنبؤ بالأنماط"], "a": 2}, {"q": "متى تزداد الحاجة إلى الإشراف البشري على نتائج الذكاء الاصطناعي؟", "o": ["كلما كان النظام أسرع في الحساب", "كلما كان النموذج أحدث إصدارًا", "كلما ارتفع أثر الخطأ أو خطوة القرار", "كلما كانت البيانات أكبر حجمًا"], "a": 2}, {"q": "في مثال قراءة الأشعة، لماذا يبقى تأكيد الطبيب البشري للتشخيص ضروريًا؟", "o": ["لأن الذكاء الاصطناعي لا يستطيع قراءة الصور", "لأن أثر الخطأ في التشخيص مرتفع، فلا يُترك القرار للنظام وحده", "لأن النظام يحتاج إلى إدخال البيانات يدويًا", "لأن صور الأشعة غير مسموح بتحليلها آليًا"], "a": 1}, {"q": "ما القلق الذي يثيره استخدام المساعد الصوتي بحسب ما ينبه إليه الدرس؟", "o": ["أن الصوت لا يمكن التعرف عليه آليًا", "أن المساعد الصوتي لا يفهم اللغة العربية", "أن الأوامر الصوتية تحتاج اتصالًا دائمًا بالإنترنت", "أن بياناتك الشخصية قد تُستخدم في تحسين الخدمة، فيجب الحذر بشأن الخصوصية"], "a": 3}, {"q": "ما الفرق بين «الهلواسة» و«التحيز» كما يعرضهما الدرس؟", "o": ["الهلواسة معلومات غير صحيحة تبدو مقنعة، والتحيز نمط قد يؤدي إلى نتائج غير عادلة", "الاثنان يصفان عدم وضوح كيفية اتخاذ القرار", "الهلواسة تخص الصور، والتحيز يخص النصوص", "الهلواسة نتائج غير عادلة، والتحيز معلومات غير مدعومة"], "a": 0}, {"q": "أي الاحتياطات يتعلق بحقوق المؤلف عند استخدام الذكاء الاصطناعي؟", "o": ["نقص بيانات التدريب", "استخدام أعمال محمية بحقوق المؤلف كبيانات تدريب", "عدم وضوح طريقة اتخاذ القرار", "توليد معلومات غير صحيحة"], "a": 1}, {"q": "أي مما يلي ليس من استخدامات الذكاء الاصطناعي في قطاع الرعاية الصحية كما يعرضها الدرس؟", "o": ["دعم اكتشاف الأدوية", "الكشف عن الأمراض من صور الأشعة السينية", "تحسين مسارات التوصيل", "تحليل الصور المقطعية"], "a": 2}, {"q": "كيف يفرق الدرس بين الاستخدام اليومي للذكاء الاصطناعي واستخدامه في القطاعات؟", "o": ["اليومي مجاني دائمًا، والقطاعات مدفوعة", "اليومي لا يستخدم بيانات، والقطاعات تعتمد على البيانات", "اليومي يخص الهواتف فقط، والقطاعات تخص الحواسيب", "اليومي خدمات للمستخدم العادي مثل التوصيات والترجمة، والقطاعات تطبيقات في الصحة والزراعة والتصنيع واللوجستيات"], "a": 3}, {"q": "ما الخطر الذي ينتج عن بيانات تدريب غير كافية أو غير ممثلة للواقع؟", "o": ["ضعف دقة النتائج واحتمال التحيز", "انتفاء الحاجة إلى الإشراف البشري", "تحسن وضوح تفسير القرار", "زيادة سرعة النظام"], "a": 0}, {"q": "ماذا يعني أن الذكاء الاصطناعي «يصنّف» البيانات؟", "o": ["يضع البيانات في فئات وفق أنماطها", "يحوّل البيانات إلى صور", "يخزّن البيانات في سحابة", "يحذف البيانات غير المفيدة"], "a": 0}, {"q": "أي مما يلي يمثل قرارًا عالي الأثر يحتاج مراجعة بشرية قبل تنفيذه؟", "o": ["ترتيب قائمة تسوق", "تشخيص مرض من صور الأشعة", "اقتراح فيلم لمشاهدته", "ترجمة كلمة في قاموس"], "a": 1}, {"q": "أي مما يلي يجمع جوانب الحذر التي يذكرها الدرس عند استخدام الذكاء الاصطناعي؟", "o": ["التوصيات، والترجمة، والصوت، والصور", "التخزين، والشبكة، والبطارية، والمعالج", "السرعة، والتكلفة، وحجم الشاشة، واللغة", "الأحكام الأخلاقية، والخصوصية، وحقوق المؤلف، والشفافية، والمسؤولية"], "a": 3}, {"q": "أي العبارات تصف الفرق بين ما يبرع فيه الذكاء الاصطناعي وما يتطلب الحذر؟", "o": ["يبرع في الأحكام الأخلاقية، ويتطلب الحذر في التعرف على الصور", "يبرع في حماية الخصوصية، ويتطلب الحذر في تصنيف النصوص", "يبرع في الأنماط والتنبؤ وتوليد المحتوى، ويتطلب الحذر في القرارات الأخلاقية والخصوصية والمسؤولية", "يبرع في ضمان العدالة، ويتطلب الحذر في سرعة الحساب"], "a": 2}, {"q": "طالب استخدم نظام ذكاء اصطناعي في بحث مدرسي، فنقل معلومة خاطئة وردت بأسلوب مقنع. أي ظاهرة يمثلها هذا الموقف؟", "o": ["الهلواسة", "التحيز في بيانات التدريب", "الصندوق الأسود", "الصيانة التنبؤية"], "a": 0}, {"q": "لماذا تُعد الشفافية مهمة عند استخدام الذكاء الاصطناعي في قرار يخص شخصًا؟", "o": ["لأن الشفافية تمنع الهلواسة تمامًا", "لأن الشفافية تزيد سرعة النظام", "لأن الشفافية تلغي الحاجة إلى بيانات تدريب", "لأن عدم وضوح كيفية الوصول إلى القرار يصعّب مراجعته والمساءلة عنه"], "a": 3}, {"q": "أي مما يلي يمثل استخدامًا مسؤولًا لخدمة ترجمة آلية في واجب مدرسي؟", "o": ["نسخ الترجمة إلى بحث كامل دون ذكر المصدر", "تسليم الترجمة كما هي دون قراءتها", "مراجعة الترجمة والتحقق من معناها قبل تسليمها", "الاعتماد على الترجمة في كل المواد دون تحقق"], "a": 2}, {"q": "أي مما يلي يلخص ما يقدمه الذكاء الاصطناعي وما يبقى خارج ضماناته؟", "o": ["يقدم كل الخدمات ويضمن دقة النتائج دائمًا", "يقدم توصيات ومساعدات صوتية وترجمة وتطبيقات في الصحة والزراعة والتصنيع واللوجستيات، لكنه لا يضمن صحة النتيجة أو عدالتها", "يضمن العدالة والخصوصية دون حاجة إلى إشراف بشري", "يقدم تطبيقات صناعية فقط ولا يستخدم في الحياة اليومية"], "a": 1}]};</script>
+<script>
+(function(){
+  var D=window.QZ, n=D.items.length, i=0, correct=0, answered=0, locked=false;
+  var elNum=document.getElementById('qNum'), elQ=document.getElementById('qText'),
+      elOpts=document.getElementById('qOpts'), elFb=document.getElementById('qFb'),
+      elNext=document.getElementById('qNext'), elCard=document.getElementById('card'),
+      elEnd=document.getElementById('end'), elProg=document.getElementById('progFill'),
+      elScore=document.getElementById('score'), elEndBig=document.getElementById('endBig'),
+      elEndMsg=document.getElementById('endMsg'), elRetry=document.getElementById('retry'),
+      sBtn=document.getElementById('soundBtn');
+  var L=['أ','ب','ج','د'];
+  var soundOn=true;
+  try{ var s=localStorage.getItem('yrm-quiz-sound'); if(s==='off') soundOn=false; }catch(e){}
+  var auR=new Audio('../assets/audio/right.mp3'); var auW=new Audio('../assets/audio/wrong.mp3');
+  auR.preload='auto'; auW.preload='auto'; auR.volume=0.85; auW.volume=0.7;
+  function paintSound(){ sBtn.setAttribute('aria-pressed',soundOn?'true':'false'); sBtn.textContent=soundOn?'الصوت شغال':'الصوت مقفول'; }
+  paintSound();
+  sBtn.addEventListener('click',function(){ soundOn=!soundOn; try{localStorage.setItem('yrm-quiz-sound',soundOn?'on':'off');}catch(e){} paintSound(); });
+  function play(a){ if(!soundOn) return; try{ a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+  function scoreText(){ elScore.textContent = answered ? (correct+' صح من '+answered) : (n+' سؤال'); }
+
+  function render(){
+    locked=false;
+    var it=D.items[i];
+    elNum.innerHTML='<b>'+(i+1)+'</b><span>سؤال '+(i+1)+' من '+n+'</span>';
+    elQ.textContent=it.q;
+    elOpts.innerHTML='';
+    it.o.forEach(function(txt,k){
+      var li=document.createElement('li');
+      var b=document.createElement('button');
+      b.type='button'; b.className='qz-opt'; b.setAttribute('data-k',k);
+      b.innerHTML='<span class="qz-opt__l">'+L[k]+'</span><span>'+escapeHtml(txt)+'</span>';
+      b.addEventListener('click',function(){ answer(k,b); });
+      li.appendChild(b); elOpts.appendChild(li);
+    });
+    elFb.className='qz-fb'; elFb.textContent='';
+    elNext.className='qz-next';
+    elNext.textContent = (i===n-1) ? 'شوف النتيجة' : 'السؤال التالي';
+    elCard.style.display='';
+    elEnd.className='qz-end';
+    elProg.style.width=((i)/n*100).toFixed(2)+'%';
+    scoreText();
+  }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function answer(k,btn){
+    if(locked) return; locked=true; answered++;
+    var it=D.items[i], ok=(k===it.a);
+    if(ok){ correct++; }
+    Array.prototype.forEach.call(elOpts.querySelectorAll('.qz-opt'),function(b){
+      b.disabled=true;
+      var kk=Number(b.getAttribute('data-k'));
+      if(kk===it.a) b.classList.add('is-ok');
+      if(kk===k && !ok) b.classList.add('is-bad');
+    });
+    if(ok){ elFb.className='qz-fb on ok'; elFb.textContent='إجابة صح ✓'; play(auR); }
+    else { elFb.className='qz-fb on bad'; elFb.textContent='الإجابة الصح: '+L[it.a]; play(auW); }
+    elNext.className='qz-next on';
+    scoreText();
+    elProg.style.width=((i+1)/n*100).toFixed(2)+'%';
+  }
+
+  elNext.addEventListener('click',function(){
+    if(i===n-1){ finish(); return; }
+    i++; render(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  function finish(){
+    elCard.style.display='none';
+    var pct=Math.round(correct/n*100), msg;
+    if(pct>=90) msg='ممتاز، إنت ماسك الدرس كويس.';
+    else if(pct>=75) msg='كويس جدًا، راجع الأسئلة اللي غلطت فيها وبقى تمام.';
+    else if(pct>=50) msg='نص الطريق. راجع الدرس تاني وجرّب الاختبار من جديد.';
+    else msg='محتاج ترجع للدرس تاني، وبعدها جرّب الاختبار من أول.';
+    elEndBig.textContent=correct;
+    elEndMsg.textContent=msg+' · '+pct+'٪';
+    elEnd.className='qz-end on';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  elRetry.addEventListener('click',function(){ i=0; correct=0; answered=0; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+  render();
+})();
+</script>
+</body>
+</html>

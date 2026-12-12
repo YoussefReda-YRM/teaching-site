@@ -13,6 +13,7 @@ window.SITE = {
       links: [
         { href: "#tracks", label: "المسارات" },
         { href: "#courses", label: "الكورسات" },
+        { href: "#quiz", label: "الأسئلة" },
         { href: "#about", label: "عني" },
         { href: "#faq", label: "للأهل" },
         { href: "#booking", label: "الحجز" }
@@ -111,6 +112,12 @@ window.SITE = {
         { title: "مطوّر تطبيقات موبايل", text: "Flutter، وتطبيق منشور على Google Play" },
         { title: "خريج كلية الحاسبات والذكاء الاصطناعي", text: "جامعة حلوان" }
       ]
+    },
+
+    quiz: {
+      eyebrow: "بنك الأسئلة",
+      title: "اختبر نفسك في كل درس",
+      lead: "40 سؤال اختيار من متعدد على كل درس من دروس المنهج، بتصحيح فوري ونتيجة في آخر الاختبار."
     },
 
     session: {
@@ -244,6 +251,7 @@ window.SITE = {
       links: [
         { href: "#tracks", label: "Tracks" },
         { href: "#courses", label: "Courses" },
+        { href: "#quiz", label: "Quizzes" },
         { href: "#about", label: "About" },
         { href: "#faq", label: "Parents" },
         { href: "#booking", label: "Booking" }
@@ -342,6 +350,12 @@ window.SITE = {
         { title: "Mobile app developer", text: "Flutter, with an app published on Google Play" },
         { title: "Computers and AI graduate", text: "Helwan University" }
       ]
+    },
+
+    quiz: {
+      eyebrow: "Question bank",
+      title: "Test yourself on every lesson",
+      lead: "Forty multiple-choice questions on each lesson of the curriculum, marked instantly, with a score at the end."
     },
 
     session: {
