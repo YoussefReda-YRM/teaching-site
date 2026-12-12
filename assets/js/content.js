@@ -19,13 +19,16 @@ window.SITE = {
         { href: "#booking", label: "الحجز" }
       ],
       cta: "احجز حصة",
-      theme: "تبديل المظهر"
+      theme: "تبديل المظهر",
+      menu: "افتح القائمة",
+      menuTitle: "الأقسام",
+      close: "إغلاق القائمة"
     },
 
     hero: {
       eyebrow: "مدرّس برمجة · مهندس برمجيات · مطوّر تطبيقات",
       title: "البرمجة من <em>أول سطر كود</em> لحد ما تبني حاجة بنفسك.",
-      sub: "أنا يوسف رضا، بدرّس البرمجة للصف الأول والثاني الثانوي، ومهندس برمجيات ومطوّر تطبيقات موبايل. خريج كلية الحاسبات والذكاء الاصطناعي، جامعة حلوان.",
+      sub: "أنا يوسف رضا، بدرّس البرمجة للصف الأول والثاني الثانوي.",
       ctaPrimary: "احجز حصتك الأولى",
       chips: ["الصف الأول الثانوي", "الصف الثاني الثانوي", "أساسيات البرمجة"],
       card: {
@@ -55,13 +58,13 @@ window.SITE = {
         {
           tag: "منهج المدرسة",
           title: "الصف الأول الثانوي",
-          text: "منهج البرمجة للسنة الأولى، بشرح من الأول وبتمارين على كل درس، والاختبار في آخر كل جزء.",
+          text: "منهج البرمجة للسنة الأولى، بشرح من الأول.",
           meta: "أولى ثانوي"
         },
         {
           tag: "منهج المدرسة",
           title: "الصف الثاني الثانوي",
-          text: "المنهج كامل بترتيب الكتاب، مع تمرين واختبار على كل درس.",
+          text: "",
           meta: "تانية ثانوي"
         }
       ]
@@ -156,7 +159,6 @@ window.SITE = {
         { title: "ملخص الحصة", text: "الكود والأفكار في ملف قصير، ترجعله وقت المراجعة." },
         { title: "تمارين على كل حصة", text: "تمارين على نفس الفكرة، وبنصححها مع بعض." },
         { title: "ملاحظات على كودك", text: "بعلّق على الكود بتاعك زي ما بيحصل في الشغل الحقيقي." },
-        { title: "متابعة للأهل", text: "كل فترة صورة واضحة عن المستوى وإيه اللي محتاج تقوية." },
         { title: "مشروع صغير", text: "في آخر كل جزء، الطالب بيبني حاجة صغيرة بنفسه ويشرحها." }
       ]
     },
@@ -164,7 +166,7 @@ window.SITE = {
     faq: {
       eyebrow: "للأهل",
       title: "أسئلة بتتكرر من الأهل",
-      lead: "لو سؤالك مش هنا، ابعتهولي وأنا برد.",
+      lead: "",
       items: [
         {
           q: "ابني مش عارف أي حاجة في البرمجة. ينفع يبدأ؟",
@@ -233,7 +235,7 @@ window.SITE = {
     footer: {
       name: "يوسف رضا",
       role: "مدرّس برمجة وذكاء اصطناعي",
-      note: "برمجة وذكاء اصطناعي للصف الأول والثاني الثانوي، والحجز والاستفسارات على واتساب."
+      note: ""
     },
 
 
@@ -257,13 +259,16 @@ window.SITE = {
         { href: "#booking", label: "Booking" }
       ],
       cta: "Book a session",
-      theme: "Toggle light or dark theme"
+      theme: "Toggle light or dark theme",
+      menu: "Open menu",
+      menuTitle: "Sections",
+      close: "Close menu"
     },
 
     hero: {
       eyebrow: "Programming teacher · Software engineer · App developer",
       title: "Programming from <em>your first line of code</em> to building something yourself.",
-      sub: "I'm Youssef Reda. I teach programming to first and second secondary students, and I work as a software engineer and mobile app developer. Graduate of the Faculty of Computers and Artificial Intelligence, Helwan University.",
+      sub: "I'm Youssef Reda. I teach programming to first and second secondary students.",
       ctaPrimary: "Book your first session",
       chips: ["First secondary", "Second secondary", "Programming basics"],
       card: {
@@ -293,13 +298,13 @@ window.SITE = {
         {
           tag: "School curriculum",
           title: "First secondary",
-          text: "The first-year programming curriculum, explained from the start, with exercises on every lesson and a test at the end of each part.",
+          text: "The first-year programming curriculum, explained from the start.",
           meta: "First secondary"
         },
         {
           tag: "School curriculum",
           title: "Second secondary",
-          text: "The full curriculum in the book's order, with an exercise and a test on every lesson.",
+          text: "",
           meta: "Second secondary"
         }
       ]
@@ -394,7 +399,6 @@ window.SITE = {
         { title: "Session summary", text: "The code and the ideas in a short file you can come back to." },
         { title: "Exercises each session", text: "Practice on the same idea, corrected with you." },
         { title: "Notes on your code", text: "Comments on your code the way it happens in real work." },
-        { title: "Updates for parents", text: "A clear picture of the level, and what still needs work." },
         { title: "A small project", text: "At the end of each part, you build something small yourself and explain it." }
       ]
     },
@@ -402,7 +406,7 @@ window.SITE = {
     faq: {
       eyebrow: "For parents",
       title: "Questions parents ask",
-      lead: "If your question isn't here, send it and I'll answer.",
+      lead: "",
       items: [
         {
           q: "My son knows nothing about programming. Can he start?",
@@ -471,7 +475,7 @@ window.SITE = {
     footer: {
       name: "Youssef Reda",
       role: "Programming and AI teacher",
-      note: "Programming and AI for first and second secondary students. Bookings and questions on WhatsApp."
+      note: ""
     },
 
 
