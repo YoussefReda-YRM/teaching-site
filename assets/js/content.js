@@ -229,11 +229,11 @@ window.SITE = {
       errorEmpty: "اختار اليوم والوقت، واكتب اسم الطالب ورقم الموبايل.",
       errorPhone: "رقم الموبايل لازم 11 رقم ويبدأ بـ 01.",
       demoTitle: "الحجز بيتم على واتساب",
-      demoBody: "مفيش أي حاجة اتبعتت لوحدها. الرسالة بتتفتح في واتساب على رقم الأستاذ يوسف وفيها البيانات اللي كتبتها، وانت اللي بتضغط إرسال. لو واتساب مفتحش، اضغط «افتح واتساب».",
+      demoBody: "مفيش أي حاجة اتبعتت لوحدها. الرسالة بتتفتح في واتساب على رقم المهندس يوسف وفيها البيانات اللي كتبتها، وانت اللي بتضغط إرسال. لو واتساب مفتحش، اضغط «افتح واتساب».",
       demoSummary: "اللي هيتكتب في الرسالة",
       demoAgain: "ابدأ من جديد",
       waOpen: "افتح واتساب",
-      waIntro: "السلام عليكم يا أستاذ يوسف، عايز أحجز حصة برمجة.",
+      waIntro: "السلام عليكم يا مهندس يوسف، عايز أحجز حصة برمجة.",
       slots: ["4:00 م", "5:30 م", "7:00 م", "8:30 م"],
       unavailable: "مشغول"
     },
@@ -246,7 +246,7 @@ window.SITE = {
         { label: "واتساب", value: "01143974468", wa: true },
         { label: "إيميل", value: "(بيتحدد قبل النشر)" }
       ],
-      note: "الرقم اللي فوق هو واتساب الأستاذ يوسف، وبيوصله عليه أي حجز أو استفسار. الإيميل لسه بيتحدد.",
+      note: "الرقم اللي فوق هو واتساب المهندس يوسف، وبيوصله عليه أي حجز أو استفسار. الإيميل لسه بيتحدد.",
       copy: "انسخ",
       copied: "اتنسخ",
       copyAria: "انسخ رقم الواتساب",
@@ -261,7 +261,7 @@ window.SITE = {
 
     ribbon: "نسخة تجريبية للتصميم · المحتوى نماذج",
 
-    waBooking: "https://wa.me/201143974468?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0+%D9%8A%D9%88%D8%B3%D9%81%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%AD%D8%B5%D8%A9+%D8%A8%D8%B1%D9%85%D8%AC%D8%A9.+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F"
+    waBooking: "https://wa.me/201143974468?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D9%85%D9%87%D9%86%D8%AF%D8%B3+%D9%8A%D9%88%D8%B3%D9%81%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%AD%D8%B5%D8%A9+%D8%A8%D8%B1%D9%85%D8%AC%D8%A9.+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F"
   },
 
   en: {
@@ -495,7 +495,7 @@ window.SITE = {
       demoSummary: "What goes in the message",
       demoAgain: "Start again",
       waOpen: "Open WhatsApp",
-      waIntro: "Hello Youssef, I would like to book a programming session.",
+      waIntro: "Hello Eng. Youssef, I would like to book a programming session.",
       slots: ["4:00 PM", "5:30 PM", "7:00 PM", "8:30 PM"],
       unavailable: "Taken"
     },
@@ -523,6 +523,6 @@ window.SITE = {
 
     ribbon: "Design demo · sample content",
 
-    waBooking: "https://wa.me/201143974468?text=Hello+Youssef%2C+I+would+like+to+book+a+programming+session.+Could+you+tell+me+the+available+times%3F"
+    waBooking: "https://wa.me/201143974468?text=Hello+Eng.+Youssef%2C+I+would+like+to+book+a+programming+session.+Could+you+tell+me+the+available+times%3F"
   }
 };
