@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>بنك الأسئلة · مراجعة</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--bg:#FDFCFB;--bg-tint:#FBF5EF;--ink:#1A1714;--ink-2:#666158;--ink-3:#8A8378;--line:rgba(26,23,20,.11);--accent:#D66016;--accent-soft:rgba(214,96,22,.08);--ok:#1E7A46;--ok-soft:rgba(30,122,70,.10);--teal:#0E7268;--teal-soft:rgba(14,114,104,.09);--r-sm:6px;--r-md:10px;--r-lg:14px;--pill:999px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;font-size:16px;line-height:1.9;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+.head{padding:26px 0 18px;border-bottom:2px solid var(--accent)}
+.kicker{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin:0 0 6px}
+h1{font-size:24px;font-weight:700;line-height:1.5;margin:0 0 8px}
+.lead{font-size:13.5px;color:var(--ink-2);margin:0}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.stat{font-size:12px;font-weight:600;background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--pill);padding:4px 12px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(253,252,251,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 0 16px;padding:8px 0;display:flex;align-items:center;gap:10px;min-height:52px}
+.bar-title{font-size:13px;font-weight:600;color:var(--ink-2);flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:14px;font-weight:700;color:#fff;background:var(--ink);border:0;border-radius:var(--pill);padding:9px 16px;cursor:pointer}
+.bar-btn .ico{font-size:15px;line-height:1}
+.sheet-bg{position:fixed;inset:0;background:rgba(26,23,20,.42);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-block-start:0;inset-inline:0;z-index:41;background:#fff;border-end-start-radius:18px;border-end-end-radius:18px;max-height:82vh;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(-102%);transition:transform .22s ease;padding:14px 16px 20px}
+.sheet.on{transform:translateY(0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sheet-head h2{font-size:17px;font-weight:700;margin:0}
+.sheet-close{font-family:inherit;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--pill);padding:6px 13px;cursor:pointer}
+.unit{margin:0 0 12px}
+.unit-name{font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid var(--accent)}
+.sheet a.lesson-link,.sheet span.lesson-link{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 12px;margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.6;background:#fff}
+.sheet a.lesson-link:active{background:var(--accent-soft)}
+.sheet span.lesson-link{color:var(--ink-3);background:#FAF8F5;border-style:dashed}
+.sheet .lc{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:5px;padding:1px 7px}
+.sheet span.lesson-link .lc{background:var(--ink-3)}
+.sheet .lc-count{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;flex:0 0 auto}
+.sheet .soon{font-size:11px;font-weight:600;color:var(--ink-3);margin-inline-start:auto}
+.lesson{padding-top:10px;scroll-margin-top:56px}
+.lesson-head{margin:26px 0 12px}
+.lesson-code{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:var(--r-sm);padding:2px 10px;margin-inline-end:8px}
+.lesson h2{display:inline;font-size:20px;font-weight:700;line-height:1.6}
+.lesson-meta{font-size:12.5px;color:var(--ink-3);margin:6px 0 0}
+.item{border:1px solid var(--line);border-radius:var(--r-md);background:#fff;padding:12px 14px 11px;margin:0 0 11px}
+.item-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.num{flex:0 0 auto;min-width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.tag{font-size:11px;font-weight:600;border-radius:var(--pill);padding:2px 10px;border:1px solid}
+.tag--book{color:#8a4b1d;background:#FDF1E7;border-color:#F0D6C0}
+.tag--mine{color:#255a4e;background:var(--teal-soft);border-color:#C9E0D6}
+.q{font-size:15.5px;font-weight:600;margin:0 0 8px;line-height:1.95}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 9px;border-radius:7px;font-size:14.5px;line-height:1.85;border:1px solid transparent}
+.opt b{flex:0 0 auto;font-weight:600;color:var(--ink-3);min-width:14px}
+.opt.is-right{background:var(--ok-soft);border-color:#C8E4D2}
+.opt.is-right b{color:#1F6B3A}
+.opt.is-right .txt{font-weight:600;color:#14512c}
+.tick{color:#1F6B3A;font-weight:700;margin-inline-start:auto}
+.ev{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2);line-height:1.85}
+.ev b{color:var(--ink);font-weight:600}
+.foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);text-align:center}
+@media (max-width:420px){.wrap{padding:0 13px 56px}h1{font-size:21px}.q{font-size:15px}.opt{font-size:14px}}
+</style></head><body><div class="wrap">
+<div class="head"><p class="kicker">مراجعة داخلية · مش منشور للطلاب</p>
+<h1>بنك أسئلة المنهج</h1>
+<p class="lead">كل سؤال وتحته الإجابة الصح بالأخضر، ومعاها صفحة كتاب الشرح والجملة اللي بتثبتها. الأسئلة المطبوعة في كتاب الأداءات عليها وسم «كتاب ص…»، واللي من تأليفي عليها «من عندي».</p>
+<div class="stats"><span class="stat">40 سؤال</span><span class="stat">1 درس</span><span class="stat">20 من الكتاب</span><span class="stat">20 من عندي</span></div></div>
+<div class="bar"><span class="bar-title">40 سؤال · 1 درس</span><button class="bar-btn" id="openMenu" type="button" aria-expanded="false" aria-controls="sheet"><span class="ico">☰</span> الدروس</button></div>
+<div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="قائمة الدروس"><div class="sheet-head"><h2>الدروس</h2><button class="sheet-close" id="closeMenu" type="button">إغلاق</button></div>
+<div class="unit"><p class="unit-name">الوحدة الأولى · تكنولوجيا المعلومات والمجتمع</p>
+<a class="lesson-link" href="#lesson-11" data-jump="1"><span class="lc">1-1</span><span>تطور تكنولوجيا المعلومات والتحول الاجتماعي</span><span class="lc-count">40 سؤال</span></a>
+<span class="lesson-link"><span class="lc">1-2</span><span>كيف يعمل الذكاء الاصطناعي</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">1-3</span><span>الذكاء الاصطناعي في الحياة اليومية والصناعة</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">1-4</span><span>القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</span><span class="soon">لسه</span></span>
+</div>
+<div class="unit"><p class="unit-name">الوحدة الثانية</p>
+<span class="lesson-link"><span class="lc">2-1</span><span>تقنيات التشفير والمصادقة</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">2-2</span><span>تصميم أمان الشبكات</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">2-3</span><span>الاستجابة للحوادث وإدارة المخاطر</span><span class="soon">لسه</span></span>
+</div>
+<div class="unit"><p class="unit-name">الوحدة الثالثة</p>
+<span class="lesson-link"><span class="lc">3-1</span><span>البنية العامة لتطبيقات الويب</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">3-2</span><span>طرق اتصال تطبيقات الويب</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">3-3</span><span>أساسيات تقنية الواجهة الأمامية</span><span class="soon">لسه</span></span>
+</div>
+<div class="unit"><p class="unit-name">الوحدة الرابعة</p>
+<span class="lesson-link"><span class="lc">4-1</span><span>أنواع الوسائط وخصائصها</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">4-2</span><span>تصميم المعلومات وتجربة المستخدم</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">4-3</span><span>طرق تقييم المواقع</span><span class="soon">لسه</span></span>
+<span class="lesson-link"><span class="lc">4-4</span><span>عملية التحسين التكراري للمواقع</span><span class="soon">لسه</span></span>
+</div>
+</div>
+<section class="lesson" id="lesson-11">
+<div class="lesson-head"><span class="lesson-code">1-1</span><h2>تطور تكنولوجيا المعلومات والتحول الاجتماعي</h2>
+<p class="lesson-meta">الوحدة الأولى: تكنولوجيا المعلومات والمجتمع · البرمجة والذكاء الاصطناعي · 40 سؤال</p></div>
+<article class="item"><div class="item-top"><span class="num">1</span><span class="tag tag--book">كتاب ص3</span></div>
+<p class="q">أي من الخيارات التالية يمثل التقنية أو الحدث الرئيسي المرتبط بفترة السبعينيات والثمانينيات من القرن الماضي؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">ظهور الهواتف الذكية</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">انتشار الحواسيب الشخصية (PCs)</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">انتشار الحوسبة السحابية</span></li>
+<li class="opt"><b>د</b><span class="txt">إتاحة الإنترنت للاستخدام التجاري وظهور الويب</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل: «السبعينيات والثمانينيات — انتشار الحواسيب الشخصية (PCs)»، وأثره: «بداية استخدام الأفراد للحاسب».</div></article>
+<article class="item"><div class="item-top"><span class="num">2</span><span class="tag tag--book">كتاب ص3</span></div>
+<p class="q">ما هي الملاحظة التجريبية التي تصف اتجاهًا تاريخيًا لزيادة عدد الترانزستورات في الدوائر المتكاملة بمعدل يقارب الضعف كل عامين؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">الحوسبة السحابية</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">قانون مور</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">الحوسبة الطرفية</span></li>
+<li class="opt"><b>د</b><span class="txt">التراكب الكمي</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «قانون مور ... يصف اتجاهًا تاريخيًا لزيادة عدد الترانزستورات في الدوائر المتكاملة بمعدل يقارب الضعف كل عامين».</div></article>
+<article class="item"><div class="item-top"><span class="num">3</span><span class="tag tag--book">كتاب ص4</span></div>
+<p class="q">ما هو المصطلح الذي يشير إلى نمط عمل يؤدي فيه الشخص مهامه من المنزل أو من موقع آخر بعيد باستخدام الإنترنت؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">التعلم عبر الإنترنت</span></li>
+<li class="opt"><b>ب</b><span class="txt">التجارة الإلكترونية</span></li>
+<li class="opt is-right"><b>ج</b><span class="txt">العمل عن بعد (Remote Work)</span><span class="tick">✓</span></li>
+<li class="opt"><b>د</b><span class="txt">الدفع غير النقدي</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «العمل عن بعد (Remote Work) ... نمط عمل يؤدي فيه الشخص مهامه من المنزل أو من موقع آخر بعيد باستخدام الإنترنت».</div></article>
+<article class="item"><div class="item-top"><span class="num">4</span><span class="tag tag--book">كتاب ص4</span></div>
+<p class="q">ما المقصود بخدمة «شبكات التواصل الاجتماعي (SNS)»؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">بيع السلع والخدمات وشرائها عبر الإنترنت.</span></li>
+<li class="opt"><b>ج</b><span class="txt">دفع قيمة السلع أو الخدمات بوسائل غير نقدية.</span></li>
+<li class="opt"><b>د</b><span class="txt">نمط تعليمي تُقدم فيه الدروس عبر الإنترنت.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «شبكات التواصل الاجتماعي (SNS) ... منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة».</div></article>
+<article class="item"><div class="item-top"><span class="num">5</span><span class="tag tag--book">كتاب ص4</span></div>
+<p class="q">ما هي التقنية التي تقضي بمعالجة البيانات على الجهاز نفسه فورًا بدلًا من إرسالها إلى السحابة لتجنب التأخير في اتخاذ القرار؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">الحوسبة السحابية</span></li>
+<li class="opt"><b>ب</b><span class="txt">الحوسبة الكمومية</span></li>
+<li class="opt is-right"><b>ج</b><span class="txt">الحوسبة الطرفية</span><span class="tick">✓</span></li>
+<li class="opt"><b>د</b><span class="txt">شبكات التواصل الاجتماعي</span></li>
+</ul><div class="ev"><b>الدليل · ص8:</b> مصطلح: «الحوسبة الطرفية – معالجة البيانات على الجهاز نفسه، فورًا»، وفي ص7: «تُعالج بعض البيانات محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة».</div></article>
+<article class="item"><div class="item-top"><span class="num">6</span><span class="tag tag--book">كتاب ص4</span></div>
+<p class="q">أي من الخيارات الآتية يمثل المفهوم الدقيق لتقنية «الواقع المعزز (AR)»؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">تقنية تضع المستخدم داخل بيئة افتراضية مولدة حاسوبيًا بالكامل.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">نهج حسي يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات.</span></li>
+<li class="opt"><b>د</b><span class="txt">نظام لإجراء المدفوعات بالنقود الإلكترونية ورموز QR.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «الواقع المعزز - AR ... تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي».</div></article>
+<article class="item"><div class="item-top"><span class="num">7</span><span class="tag tag--book">كتاب ص5</span></div>
+<p class="q">ما الذي يميز «الكيوبت (qubit)» عن «البت الكلاسيكي» في الحوسبة الكمومية؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">يحمل حالة محددة واحدة إما ٠ أو ١ في كل وقت.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">يستخدم مبدأ التراكب الكمي ليكون مزيجًا من ٠ و١ في نفس الوقت.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">يعتمد فقط على الدوائر المتكاملة التقليدية وثبات التيار الكهربائي.</span></li>
+<li class="opt"><b>د</b><span class="txt">يقتصر استخدامه حصريًا على الحسابات البسيطة.</span></li>
+</ul><div class="ev"><b>الدليل · ص8:</b> «يحمل البت التقليدي حالة واحدة، أما الكيوبت (qubit) فيستخدم مبدأ التراكب الكمي».</div></article>
+<article class="item"><div class="item-top"><span class="num">8</span><span class="tag tag--book">كتاب ص5</span></div>
+<p class="q">ما المقصود بمصطلح «الدفع غير النقدي (Cashless Payment)»؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">بيع السلع والخدمات وشراؤها عبر المتاجر الفعلية باستخدام النقد الورقي.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">دفع قيمة السلع أو الخدمات بوسائل غير نقدية مثل البطاقات أو تطبيقات الهاتف أو رموز QR.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">العمل من المنزل باستخدام الإنترنت والبريد الإلكتروني.</span></li>
+<li class="opt"><b>د</b><span class="txt">تقديم الدروس والمواد التعليمية عبر الإنترنت للمستخدمين.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «الدفع غير النقدي (Cashless Payment) ... دفع قيمة السلع أو الخدمات بوسائل غير نقدية مثل البطاقات المصرفية أو تطبيقات الهاتف أو رموز QR».</div></article>
+<article class="item"><div class="item-top"><span class="num">9</span><span class="tag tag--book">كتاب ص6</span></div>
+<p class="q">في أي فترة زمنية بدأت تُتيح الإنترنت للاستخدام التجاري وظهر الويب مما توسع معه الوصول العالمي إلى المعلومات؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">الأربعينيات والستينيات.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">التسعينيات.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">السبعينيات والثمانينيات.</span></li>
+<li class="opt"><b>د</b><span class="txt">من العقد الثاني من الألفية فصاعدًا.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل: «التسعينيات — إتاحة الإنترنت للاستخدام التجاري؛ ظهور الويب»، وأثره: «انتشار الوصول العالمي إلى المعلومات والبريد الإلكتروني».</div></article>
+<article class="item"><div class="item-top"><span class="num">10</span><span class="tag tag--book">كتاب ص6</span></div>
+<p class="q">ما هي التقنية التي تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة باستخدام الكاميرات والمستشعرات لإدراك المحيط واتخاذ القرار؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">الحوسبة السحابية.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">القيادة الذاتية.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">الواقع الافتراضي.</span></li>
+<li class="opt"><b>د</b><span class="txt">الحوسبة الكمومية.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «القيادة الذاتية ... تقنية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة. تستخدم المركبة كاميرات ومستشعرات لإدراك محيطها، ثم يعالج النظام البيانات لاتخاذ قرارات القيادة والتحكم فيها».</div></article>
+<article class="item"><div class="item-top"><span class="num">11</span><span class="tag tag--book">كتاب ص7</span></div>
+<p class="q">ما المصطلح الذي يعبر عن تكنولوجيا المعلومات المقدمة كخدمة عبر الإنترنت لدعم تحليل البيانات الضخمة والذكاء الاصطناعي؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">الحوسبة السحابية.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">الحوسبة الطرفية.</span></li>
+<li class="opt"><b>ج</b><span class="txt">البت الكلاسيكي.</span></li>
+<li class="opt"><b>د</b><span class="txt">التراكب الكمي.</span></li>
+</ul><div class="ev"><b>الدليل · ص9:</b> مصطلح: «الحوسبة السحابية – تكنولوجيا المعلومات المقدمة كخدمة عبر الإنترنت»، وفي ص5: «انتشار تقديم موارد تكنولوجيا المعلومات في صورة خدمات عبر الإنترنت».</div></article>
+<article class="item"><div class="item-top"><span class="num">12</span><span class="tag tag--book">كتاب ص7</span></div>
+<p class="q">أي من الآتي يُعد الوصف الصحيح لمفهوم «الواقع الافتراضي (VR)»؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">تقنية تضيف معلومات رقمية فوق صور من العالم الحقيقي.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">تقنية تضع المستخدم داخل بيئة افتراضية مولدة حاسوبيًا.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">تقنية لمعالجة البيانات على الجهاز نفسه فورًا دون السحابة.</span></li>
+<li class="opt"><b>د</b><span class="txt">نظام لإجراء المدفوعات بالنقود الإلكترونية ورموز QR.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «الواقع الافتراضي - VR ... تقنية تضع المستخدم داخل بيئة افتراضية مولدة حاسوبيًا».</div></article>
+<article class="item"><div class="item-top"><span class="num">13</span><span class="tag tag--book">كتاب ص7</span></div>
+<p class="q">الفترة الزمنية التي شهدت ظهور الهواتف الذكية وانتشار الإنترنت عبر الهواتف المحمولة بسرعة هي:</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">السبعينيات والستينيات.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">العقد الأول من الألفية.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">التسعينيات.</span></li>
+<li class="opt"><b>د</b><span class="txt">الأربعينيات من القرن العشرين.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل: «العقد الأول من الألفية — ظهور الهواتف الذكية (آيفون وغيره)»، وأثره: «انتشار سريع وواسع للإنترنت عبر الهواتف المحمولة».</div></article>
+<article class="item"><div class="item-top"><span class="num">14</span><span class="tag tag--book">كتاب ص8</span></div>
+<p class="q">تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي تُعرف باسم:</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">الواقع الافتراضي (VR).</span></li>
+<li class="opt"><b>ب</b><span class="txt">القيادة الذاتية.</span></li>
+<li class="opt is-right"><b>ج</b><span class="txt">الواقع المعزز (AR).</span><span class="tick">✓</span></li>
+<li class="opt"><b>د</b><span class="txt">الحوسبة الكمومية.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «الواقع المعزز - AR ... تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي».</div></article>
+<article class="item"><div class="item-top"><span class="num">15</span><span class="tag tag--book">كتاب ص8</span></div>
+<p class="q">أي الملاحظات الآتية تصف بدقة ما يفعله «قانون مور»؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">تضاعف عدد الترانزستورات في الدائرة المتكاملة تقريبًا كل عامين.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">ثبات عدد الترانزستورات وعدم تغيرها عبر الزمن نهائيًا.</span></li>
+<li class="opt"><b>ج</b><span class="txt">زيادة استهلاك الطاقة في الحواسيب التقليدية بمقدار الضعف سنويًا.</span></li>
+<li class="opt"><b>د</b><span class="txt">انخفاض قدرات الحوسبة ومعالجة البيانات مع مرور السنوات.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «قانون مور ... يصف اتجاهًا تاريخيًا لزيادة عدد الترانزستورات في الدوائر المتكاملة بمعدل يقارب الضعف كل عامين».</div></article>
+<article class="item"><div class="item-top"><span class="num">16</span><span class="tag tag--book">كتاب ص8</span></div>
+<p class="q">نمط تعليمي وتدريبي تُقدم فيه الدروس والمواد التعليمية حصريًا أو جزئيًا عبر شبكة الإنترنت هو:</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">التجارة الإلكترونية.</span></li>
+<li class="opt"><b>ب</b><span class="txt">العمل عن بعد.</span></li>
+<li class="opt is-right"><b>ج</b><span class="txt">التعلم عبر الإنترنت (Online Learning).</span><span class="tick">✓</span></li>
+<li class="opt"><b>د</b><span class="txt">الدفع غير النقدي.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «التعلم عبر الإنترنت (Online Learning) ... نمط تعليمي تُقدّم فيه الدروس والمواد التعليمية عبر الإنترنت».</div></article>
+<article class="item"><div class="item-top"><span class="num">17</span><span class="tag tag--book">كتاب ص9</span></div>
+<p class="q">بدأت الحواسيب الإلكترونية في الظهور واستخدمت أساسًا للأغراض العسكرية والحسابات العلمية مثل حاسوب ENIAC باستخدام الصمامات ( المفرغة ) في فترة:</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">الأربعينيات.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">السبعينيات.</span></li>
+<li class="opt"><b>ج</b><span class="txt">التسعينيات.</span></li>
+<li class="opt"><b>د</b><span class="txt">العقد الأول من الألفية.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل: «الأربعينيات والستينيات — ظهور الحواسيب الإلكترونية (ومعها ENIAC) واستخدام الصمامات المفرغة»، وأثره: «استُخدم أساسًا للأغراض العسكرية والحسابات العلمية».</div></article>
+<article class="item"><div class="item-top"><span class="num">18</span><span class="tag tag--book">كتاب ص9</span></div>
+<p class="q">مبدأ أو نهج حسي يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات وقد يوفر تفوقًا في فئات محددة من المسائل هو:</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">الحوسبة الطرفية.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">الحوسبة الكمومية.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">الدفع غير النقدي.</span></li>
+<li class="opt"><b>د</b><span class="txt">شبكات التواصل الاجتماعي.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «الحوسبة الكمومية (Quantum Computing) ... نهج حوسبي يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات. وقد يوفر تفوقًا في فئات محددة من المسائل».</div></article>
+<article class="item"><div class="item-top"><span class="num">19</span><span class="tag tag--book">كتاب ص9</span></div>
+<p class="q">منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة وتُعد فعالة جدًا في نشر المعلومات هي:</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">شبكات التواصل الاجتماعي (SNS).</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">التجارة الإلكترونية.</span></li>
+<li class="opt"><b>ج</b><span class="txt">العمل عن بعد.</span></li>
+<li class="opt"><b>د</b><span class="txt">الحوسبة السحابية.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «شبكات التواصل الاجتماعي (SNS) ... منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة».</div></article>
+<article class="item"><div class="item-top"><span class="num">20</span><span class="tag tag--book">كتاب ص9</span></div>
+<p class="q">أسلوب عمل يؤدي فيه الشخص مهامه ووظائفه من المنزل أو من موقع آخر بعيد باستخدام تقنيات الاتصال والإنترنت يسمى:</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">التعلم عبر الإنترنت.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">العمل عن بعد (Remote Work).</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">القيادة الذاتية.</span></li>
+<li class="opt"><b>د</b><span class="txt">الحوسبة الطرفية.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «العمل عن بعد (Remote Work) ... نمط عمل يؤدي فيه الشخص مهامه من المنزل أو من موقع آخر بعيد باستخدام الإنترنت».</div></article>
+<article class="item"><div class="item-top"><span class="num">21</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما الغرض الأساسي الذي استُخدمت من أجله الحواسيب الإلكترونية في الأربعينيات والستينيات؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">الأغراض العسكرية والحسابات العلمية.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">تحليل بيانات المستخدمين على شبكات التواصل.</span></li>
+<li class="opt"><b>ج</b><span class="txt">إجراء المدفوعات غير النقدية.</span></li>
+<li class="opt"><b>د</b><span class="txt">تشغيل الدروس التعليمية عبر الإنترنت.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل: «استُخدم أساسًا للأغراض العسكرية والحسابات العلمية».</div></article>
+<article class="item"><div class="item-top"><span class="num">22</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما التغيير المجتمعي الذي رافق انتشار الحواسيب الشخصية (PCs)؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">بداية استخدام الأفراد للحاسب.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">انتشار الحوسبة السحابية في الشركات.</span></li>
+<li class="opt"><b>ج</b><span class="txt">ظهور الويب للاستخدام التجاري.</span></li>
+<li class="opt"><b>د</b><span class="txt">انتشار الهواتف الذكية.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل، عمود التأثير على المجتمع: «بداية استخدام الأفراد للحاسب».</div></article>
+<article class="item"><div class="item-top"><span class="num">23</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما الذي انتشر في التسعينيات إلى جانب إتاحة الإنترنت للاستخدام التجاري وظهور الويب؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">الوصول العالمي إلى المعلومات والبريد الإلكتروني.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">الحواسيب المبنية على الصمامات المفرغة.</span></li>
+<li class="opt"><b>ج</b><span class="txt">الهواتف الذكية والإنترنت المحمول.</span></li>
+<li class="opt"><b>د</b><span class="txt">الحوسبة الكمومية.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل، عمود التأثير على المجتمع: «انتشار الوصول العالمي إلى المعلومات والبريد الإلكتروني».</div></article>
+<article class="item"><div class="item-top"><span class="num">24</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">في أي عقد من الألفية انتشرت الحوسبة السحابية؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">العقد الأول من الألفية.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">العقد الثاني من الألفية فصاعدًا.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">التسعينيات.</span></li>
+<li class="opt"><b>د</b><span class="txt">الأربعينيات والستينيات.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل: «من العقد الثاني من الألفية فصاعدًا — انتشار الحوسبة السحابية».</div></article>
+<article class="item"><div class="item-top"><span class="num">25</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما الذي أصبح ممكنًا بفضل انتشار الحوسبة السحابية؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">تحليل البيانات الضخمة والذكاء الاصطناعي.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">ظهور الحواسيب الإلكترونية الأولى.</span></li>
+<li class="opt"><b>ج</b><span class="txt">استخدام الصمامات المفرغة.</span></li>
+<li class="opt"><b>د</b><span class="txt">إتاحة الإنترنت للاستخدام التجاري.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> جدول المراحل، عمود التأثير على المجتمع للعقد الثاني من الألفية: «تحليل البيانات الضخمة والذكاء الاصطناعي».</div></article>
+<article class="item"><div class="item-top"><span class="num">26</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">هل يُعد قانون مور قانونًا فيزيائيًا ثابتًا؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">نعم، لأنه يحدد سرعة الإشارة في الدوائر.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">لا، هو اتجاه تاريخي وملاحظة تجريبية وليس قانونًا فيزيائيًا ثابتًا.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">نعم، لأنه لا يتغير مع الزمن.</span></li>
+<li class="opt"><b>د</b><span class="txt">لا، لأنه يخص البرمجيات فقط.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «بمعدل يقارب الضعف كل عامين، وهو ليس قانونًا فيزيائيًا ثابتًا».</div></article>
+<article class="item"><div class="item-top"><span class="num">27</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما الأثر الذي أسهم فيه استمرار قانون مور عقودًا؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">زيادة قدرات الحوسبة وتحسين أداء المعالجات.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">ثبات أداء المعالجات دون تغيير.</span></li>
+<li class="opt"><b>ج</b><span class="txt">انخفاض قدرات الحوسبة مع الوقت.</span></li>
+<li class="opt"><b>د</b><span class="txt">إلغاء الحاجة إلى الدوائر المتكاملة.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «استمر هذا الاتجاه عقودًا، وأسهم في زيادة قدرات الحوسبة وتحسين أداء المعالجات».</div></article>
+<article class="item"><div class="item-top"><span class="num">28</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">أي مما يلي يُعد من التحديات التي تواجه استمرار تصغير مكونات الدوائر؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">ازدياد تيارات التسرب والتأثيرات الكمومية.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">نقص عدد الترانزستورات المطلوبة.</span></li>
+<li class="opt"><b>ج</b><span class="txt">توقف الطلب على الحوسبة.</span></li>
+<li class="opt"><b>د</b><span class="txt">انتهاء الحاجة إلى المعالجات.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «لكن استمرار تصغير مكونات الدوائر يواجه تحديات هندسية وفيزيائية، منها ازدياد تيارات التسرب وتأثيرات الكمومية».</div></article>
+<article class="item"><div class="item-top"><span class="num">29</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">إلى جانب تصغير المكونات، على ماذا يعتمد تحسين أداء الحوسبة؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">تعدد الأنوية والمعالجة المتوازية والتصميمات المتخصصة.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">زيادة حجم الأجهزة فقط.</span></li>
+<li class="opt"><b>ج</b><span class="txt">الاعتماد على الصمامات المفرغة.</span></li>
+<li class="opt"><b>د</b><span class="txt">إيقاف تطوير الدوائر المتكاملة.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «ولذلك يعتمد تحسين الأداء أيضًا على تعدد الأنوية والمعالجة المتوازية وتصميمات متخصصة».</div></article>
+<article class="item"><div class="item-top"><span class="num">30</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما التعريف الدقيق للتجارة الإلكترونية؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">منصات لنشر المحتوى ومشاركته بسرعة.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">بيع السلع والخدمات وشرائها عبر الإنترنت.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">تقديم الدروس والمواد التعليمية عبر الإنترنت.</span></li>
+<li class="opt"><b>د</b><span class="txt">دفع قيمة السلع بوسائل غير نقدية.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «التجارة الإلكترونية - E-commerce ... بيع السلع والخدمات وشرائها عبر الإنترنت».</div></article>
+<article class="item"><div class="item-top"><span class="num">31</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">أي المتاجر يذكرها الكتاب مثالًا على التجارة الإلكترونية؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">أمازون وإيباي.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">آيفون وجالكسي.</span></li>
+<li class="opt"><b>ج</b><span class="txt">ENIAC و UNIVAC.</span></li>
+<li class="opt"><b>د</b><span class="txt">واتساب وتليجرام.</span></li>
+</ul><div class="ev"><b>الدليل · ص6:</b> «التجارة الإلكترونية ... مثال: متاجر إلكترونية مثل أمازون وإيباي».</div></article>
+<article class="item"><div class="item-top"><span class="num">32</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">لماذا تُعالج السيارة ذاتية القيادة بعض البيانات محليًا بالحوسبة الطرفية؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">لتقليل زمن الاستجابة، لأن التأخير في معالجة بيانات القيادة قد يؤثر في السلامة.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">لتوفير مساحة التخزين على الكاميرات.</span></li>
+<li class="opt"><b>ج</b><span class="txt">لأن السحابة لا تستطيع تخزين الصور.</span></li>
+<li class="opt"><b>د</b><span class="txt">لزيادة حجم البيانات المرسلة إلى السحابة.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «والتأخير في معالجة بيانات القيادة قد يؤثر في السلامة. تُعالج بعض البيانات محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة».</div></article>
+<article class="item"><div class="item-top"><span class="num">33</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما الذي تستخدمه المركبة ذاتية القيادة لإدراك محيطها؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">كاميرات ومستشعرات.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">صمامات مفرغة.</span></li>
+<li class="opt"><b>ج</b><span class="txt">رموز QR.</span></li>
+<li class="opt"><b>د</b><span class="txt">شبكات التواصل الاجتماعي.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «تستخدم المركبة كاميرات ومستشعرات لإدراك محيطها».</div></article>
+<article class="item"><div class="item-top"><span class="num">34</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">أي العبارات الآتية تصف الحوسبة الكمومية وصفًا صحيحًا؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">بديل عام يحل محل كل الحواسيب التقليدية في جميع المهام.</span></li>
+<li class="opt is-right"><b>ب</b><span class="txt">نهج حوسبي يستخدم خصائص ميكانيكا الكم وقد يوفر تفوقًا في فئات محددة من المسائل.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ج</b><span class="txt">تقنية لإضافة عناصر رقمية إلى العالم الحقيقي.</span></li>
+<li class="opt"><b>د</b><span class="txt">نمط عمل يؤدي فيه الشخص مهامه من المنزل.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «نهج حوسبي يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات. وقد يوفر تفوقًا في فئات محددة من المسائل، لكنه لا يسع جميع أنواع الحسابات».</div></article>
+<article class="item"><div class="item-top"><span class="num">35</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما الذي أضافته كل مرحلة من مراحل تطور تكنولوجيا المعلومات؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">جهازًا جديدًا، وغيّرت معه طريقة تواصل المجتمع وعمله وتجارته.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">برنامجًا واحدًا يعمل على كل الأجهزة.</span></li>
+<li class="opt"><b>ج</b><span class="txt">قانونًا فيزيائيًا جديدًا.</span></li>
+<li class="opt"><b>د</b><span class="txt">طريقة واحدة ثابتة للتعلم.</span></li>
+</ul><div class="ev"><b>الدليل · ص8:</b> الفكرة الرئيسية: «في كل مرحلة أضافت تكنولوجيا المعلومات جهازًا جديدًا، وغيّرت معه طريقة تواصل المجتمع وعمله وتجارته».</div></article>
+<article class="item"><div class="item-top"><span class="num">36</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">أثر تكنولوجيا المعلومات لم يقتصر على أجهزة أسرع أو أصغر، بل امتد إلى:</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">طرق الوصول إلى المعلومات والتواصل والعمل والتعلّم والدفع.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">عدد الشركات المنتجة للأجهزة فقط.</span></li>
+<li class="opt"><b>ج</b><span class="txt">حجم شاشات الحواسيب فقط.</span></li>
+<li class="opt"><b>د</b><span class="txt">أسعار الأجهزة فقط.</span></li>
+</ul><div class="ev"><b>الدليل · ص10:</b> «لم يقتصر أثرها على أجهزة أسرع أو أصغر؛ بل امتد إلى طرق الوصول إلى المعلومات والتواصل والعمل والتعلّم والدفع».</div></article>
+<article class="item"><div class="item-top"><span class="num">37</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما التحديات الجديدة التي ظهرت مع انتشار الخدمات الرقمية؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">الأمان والإنصاف وإتاحة الوصول.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">انتهاء الحاجة إلى الإنترنت.</span></li>
+<li class="opt"><b>ج</b><span class="txt">اختفاء البريد الإلكتروني.</span></li>
+<li class="opt"><b>د</b><span class="txt">توقف الحوسبة السحابية.</span></li>
+</ul><div class="ev"><b>الدليل · ص10:</b> «وظهرت تحديات جديدة تتعلق بالأمان والإنصاف وإتاحة الوصول».</div></article>
+<article class="item"><div class="item-top"><span class="num">38</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">كيف تصف مراحل تطور تقنيات المعلومات من حيث الأجهزة؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">أصبحت أصغر حجمًا وأكثر ترابطًا.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">أصبحت أكبر حجمًا وأقل ترابطًا.</span></li>
+<li class="opt"><b>ج</b><span class="txt">بقيت كما هي دون تغيير.</span></li>
+<li class="opt"><b>د</b><span class="txt">لم تعد هناك حاجة إلى أجهزة.</span></li>
+</ul><div class="ev"><b>الدليل · ص5:</b> «تطورت تقنيات المعلومات عبر مراحل متتابعة، وأصبحت الأجهزة أصغر حجمًا وأكثر ترابطًا».</div></article>
+<article class="item"><div class="item-top"><span class="num">39</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">أي مما يلي ليس من التحولات المجتمعية التي أحدثتها تكنولوجيا المعلومات في هذا الدرس؟</p><ul class="opts">
+<li class="opt"><b>أ</b><span class="txt">شبكات التواصل الاجتماعي.</span></li>
+<li class="opt"><b>ب</b><span class="txt">التجارة الإلكترونية.</span></li>
+<li class="opt is-right"><b>ج</b><span class="txt">قانون مور.</span><span class="tick">✓</span></li>
+<li class="opt"><b>د</b><span class="txt">العمل عن بعد.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «خمسة تحولات مجتمعية أحدثتها تكنولوجيا المعلومات»: الدفع بدون نقد، التعلم عن بُعد، العمل عن بُعد، التجارة الإلكترونية، شبكات التواصل الاجتماعي.</div></article>
+<article class="item"><div class="item-top"><span class="num">40</span><span class="tag tag--mine">من عندي</span></div>
+<p class="q">ما العلاقة بين الحوسبة السحابية والحوسبة الطرفية كما يوضحها الدرس؟</p><ul class="opts">
+<li class="opt is-right"><b>أ</b><span class="txt">السحابة تقدّم الموارد كخدمة عبر الإنترنت، والطرفية تعالج البيانات على الجهاز نفسه لتقليل زمن الاستجابة.</span><span class="tick">✓</span></li>
+<li class="opt"><b>ب</b><span class="txt">الاثنتان تعالجان البيانات على الجهاز نفسه فقط.</span></li>
+<li class="opt"><b>ج</b><span class="txt">الطرفية تعني تخزين البيانات في السحابة دائمًا.</span></li>
+<li class="opt"><b>د</b><span class="txt">السحابة تقلل زمن الاستجابة بمعالجة البيانات محليًا.</span></li>
+</ul><div class="ev"><b>الدليل · ص7:</b> «الحوسبة السحابية – تكنولوجيا المعلومات المقدمة كخدمة عبر الإنترنت» (ص9)، و«تُعالج بعض البيانات محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة» (ص7).</div></article>
+</section>
+<p class="foot">مراجعة داخلية · الأرقام في «كتاب ص…» هي ترتيب الصفحة في ملف كتاب الأداءات والتقييمات، و«ص» في الدليل هي الصفحة المطبوعة في كتاب الشرح.</p>
+<script>
+(function(){
+  var sheet=document.getElementById('sheet'),bg=document.getElementById('sheetBg'),btn=document.getElementById('openMenu'),cl=document.getElementById('closeMenu');
+  function open(){sheet.classList.add('on');bg.classList.add('on');btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+  function close(){sheet.classList.remove('on');bg.classList.remove('on');btn.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+  btn.addEventListener('click',open); cl.addEventListener('click',close); bg.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  sheet.addEventListener('click',function(e){var a=e.target.closest('a[data-jump]');if(a)close();});
+})();
+</script>
+</div></body></html>
