@@ -50,7 +50,6 @@
         <p class="hero__sub reveal" data-t="hero.sub"></p>
         <div class="hero__cta reveal">
           <a class="btn btn--gold" href="#booking" data-wa data-t="hero.ctaPrimary">احجز حصتك الأولى</a>
-          <a class="btn btn--ghost" href="#quiz" data-t="hero.ctaSecondary">جرّب اختبار درس</a>
         </div>
       </div>
 
@@ -94,7 +93,7 @@
             <div class="avatar-card__foot">
               <div class="avatar-card__id">
                 <strong data-t="hero.card.name">يوسف رضا</strong>
-                <span data-t="hero.card.role">مدرّس برمجة ومهندس برمجيات</span>
+                <span data-t="hero.card.role">مهندس</span>
               </div>
               <button class="play-btn" id="playBtn" type="button" aria-pressed="false">
                 <span class="play-btn__icon" aria-hidden="true">
@@ -133,47 +132,6 @@
         <p class="lead" data-t="courses.lead"></p>
       </div>
       <div class="grid grid--courses" id="coursesList"></div>
-    </div>
-  </section>
-
-  <!-- 5. QUIZ -->
-  <section class="section" id="quiz">
-    <div class="container">
-      <div class="section__head reveal">
-        <p class="eyebrow" data-t="quiz.eyebrow">اختبار مجاني</p>
-        <h2 data-t="quiz.title">جرّب بنفسك: 12 سؤال</h2>
-        <p class="lead" data-t="quiz.lead"></p>
-      </div>
-
-      <div class="quiz reveal" id="quizCard">
-        <div class="quiz__start" id="quizStart">
-          <div class="quiz__startGlow" aria-hidden="true"></div>
-          <p class="quiz__startText" data-t="quiz.lead"></p>
-          <button class="btn btn--gold" id="quizStartBtn" type="button" data-t="quiz.start">ابدأ المراجعة</button>
-        </div>
-
-        <div class="quiz__play" id="quizPlay" hidden>
-          <div class="quiz__bar">
-            <div class="ticks" id="quizTicks" aria-hidden="true"></div>
-            <p class="quiz__count" id="quizCount"></p>
-          </div>
-          <h3 class="quiz__q" id="quizQuestion"></h3>
-          <ul class="quiz__options" id="quizOptions"></ul>
-          <div class="quiz__feedback" id="quizFeedback" role="status" aria-live="polite"></div>
-          <div class="quiz__foot">
-            <button class="btn btn--gold quiz__next" id="quizNext" type="button" hidden></button>
-          </div>
-          <div class="burst" id="quizBurst" aria-hidden="true"></div>
-        </div>
-
-        <div class="quiz__end" id="quizEnd" hidden>
-          <p class="eyebrow" data-t="quiz.scoreTitle">خلصت المراجعة</p>
-          <p class="score"><span id="scoreValue">0</span><span class="score__of" id="scoreTotal">/12</span></p>
-          <p class="quiz__endLine" id="scoreLine"></p>
-          <p class="quiz__endText" id="scoreText"></p>
-          <button class="btn btn--ghost" id="quizRetry" type="button" data-t="quiz.retry">جرّب تاني</button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -329,7 +287,6 @@
 </div>
 
 <script src="assets/js/content.js"></script>
-<script src="assets/js/questions.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

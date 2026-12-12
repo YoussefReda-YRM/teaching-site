@@ -13,7 +13,6 @@ window.SITE = {
       links: [
         { href: "#tracks", label: "المسارات" },
         { href: "#courses", label: "الكورسات" },
-        { href: "#quiz", label: "اختبار مجاني" },
         { href: "#about", label: "عني" },
         { href: "#faq", label: "للأهل" },
         { href: "#booking", label: "الحجز" }
@@ -27,8 +26,7 @@ window.SITE = {
       title: "البرمجة من <em>أول سطر كود</em> لحد ما تبني حاجة بنفسك.",
       sub: "أنا يوسف رضا، بدرّس البرمجة للصف الأول والثاني الثانوي، ومهندس برمجيات ومطوّر تطبيقات موبايل. خريج كلية الحاسبات والذكاء الاصطناعي، جامعة حلوان.",
       ctaPrimary: "احجز حصتك الأولى",
-      ctaSecondary: "جرّب اختبار درس",
-      chips: ["الصف الأول الثانوي", "الصف الثاني الثانوي", "Python", "Flutter", "أساسيات الذكاء الاصطناعي"],
+      chips: ["الصف الأول الثانوي", "الصف الثاني الثانوي", "أساسيات البرمجة"],
       card: {
         badge: "صورة مؤقتة",
         play: "اسمع التعريف",
@@ -36,7 +34,7 @@ window.SITE = {
         pause: "وقّف",
         monogram: "ي.ر",
         name: "يوسف رضا",
-        role: "مدرّس",
+        role: "مهندس",
         caption: "دوس على الزرار وخليني أعرّفك بنفسي.",
         photoAlt: "صورة يوسف رضا"
       }
@@ -97,7 +95,7 @@ window.SITE = {
         {
           tag: "تانية ثانوي",
           title: "منهج البرمجة · الصف الثاني الثانوي",
-          text: "من المتغيرات لحد المصفوفات ومبادئ الـ AI، واختبار على كل درس.",
+          text: "المنهج كامل بترتيب الكتاب، مع تمرين واختبار على كل درس.",
           facts: { lectures: "بيتحدد", duration: "بيتحدد", price: "بيتحدد", language: "عربي" }
         }
       ]
@@ -154,27 +152,6 @@ window.SITE = {
         { title: "متابعة للأهل", text: "كل فترة صورة واضحة عن المستوى وإيه اللي محتاج تقوية." },
         { title: "مشروع صغير", text: "في آخر كل جزء، الطالب بيبني حاجة صغيرة بنفسه ويشرحها." }
       ]
-    },
-
-    quiz: {
-      eyebrow: "اختبار مجاني",
-      title: "جرّب بنفسك: 12 سؤال",
-      lead: "أسئلة على مستوى الصف الأول والثاني الثانوي، من المتغيرات لحد مبادئ الـ AI. اختار إجابة واحدة وهتعرف على طول صح ولا غلط.",
-      start: "ابدأ المراجعة",
-      questionOf: "سؤال {n} من {total}",
-      next: "السؤال اللي بعده",
-      finish: "شوف النتيجة",
-      correctLines: ["صح. كده بالظبط.", "تمام، إجابة صح.", "برافو، إجابة مظبوطة.", "صح، وإنت فاهمها."],
-      wrongLine: "الإجابة الصح هي",
-      scoreTitle: "خلصت المراجعة",
-      scoreLine: "جاوبت صح {score} من {total}",
-      tiers: [
-        { min: 10, text: "ده مستوى ممتاز. إنت فاهم الأساسيات كويس." },
-        { min: 7, text: "مستوى كويس، محتاج تراجع نقطة أو اتنين بس." },
-        { min: 4, text: "في أساس محتاج يتظبط، وده طبيعي. الحصص بتبدأ من هنا." },
-        { min: 0, text: "متقلقش، ده بالظبط اللي بنبدأ منه في أول حصة." }
-      ],
-      retry: "جرّب تاني",
     },
 
     faq: {
@@ -275,7 +252,6 @@ window.SITE = {
       links: [
         { href: "#tracks", label: "Tracks" },
         { href: "#courses", label: "Courses" },
-        { href: "#quiz", label: "Free quiz" },
         { href: "#about", label: "About" },
         { href: "#faq", label: "Parents" },
         { href: "#booking", label: "Booking" }
@@ -289,8 +265,7 @@ window.SITE = {
       title: "Programming from <em>your first line of code</em> to building something yourself.",
       sub: "I'm Youssef Reda. I teach programming to first and second secondary students, and I work as a software engineer and mobile app developer. Graduate of the Faculty of Computers and Artificial Intelligence, Helwan University.",
       ctaPrimary: "Book your first session",
-      ctaSecondary: "Try a lesson quiz",
-      chips: ["First secondary", "Second secondary", "Python", "Flutter", "AI basics"],
+      chips: ["First secondary", "Second secondary", "Programming basics"],
       card: {
         badge: "Placeholder portrait",
         play: "Hear the intro",
@@ -298,7 +273,7 @@ window.SITE = {
         pause: "Pause",
         monogram: "YR",
         name: "Youssef Reda",
-        role: "Programming teacher and software engineer",
+        role: "Software engineer",
         caption: "Press the button and I'll introduce myself.",
         photoAlt: "Portrait of Youssef Reda"
       }
@@ -359,7 +334,7 @@ window.SITE = {
         {
           tag: "Second secondary",
           title: "Programming curriculum · Second secondary",
-          text: "From variables to arrays and AI basics, with a test on every lesson.",
+          text: "The full curriculum in the book's order, with an exercise and a test on every lesson.",
           facts: { lectures: "To be set", duration: "To be set", price: "To be set", language: "Arabic" }
         }
       ]
@@ -416,27 +391,6 @@ window.SITE = {
         { title: "Updates for parents", text: "A clear picture of the level, and what still needs work." },
         { title: "A small project", text: "At the end of each part, you build something small yourself and explain it." }
       ]
-    },
-
-    quiz: {
-      eyebrow: "Free quiz",
-      title: "Try it: 12 questions",
-      lead: "Questions at first and second secondary level, from variables to AI basics. Pick one answer and you'll know straight away if it's right.",
-      start: "Start the review",
-      questionOf: "Question {n} of {total}",
-      next: "Next question",
-      finish: "See the result",
-      correctLines: ["Right. Exactly that.", "Good, that's correct.", "Nice one, correct.", "Correct, and you know why."],
-      wrongLine: "The correct answer is",
-      scoreTitle: "Review finished",
-      scoreLine: "You got {score} out of {total}",
-      tiers: [
-        { min: 10, text: "That's a strong level. You know the basics well." },
-        { min: 7, text: "A good level. One or two things to revise." },
-        { min: 4, text: "There's a foundation to tighten, and that's normal. Sessions start here." },
-        { min: 0, text: "No worries. This is exactly where we start in the first session." }
-      ],
-      retry: "Try again",
     },
 
     faq: {

@@ -1,6 +1,6 @@
 /* ============================================================
    App logic: language, hero audio + level bars, parallax,
-   quiz with Web Audio feedback, booking demo.
+   booking demo.
    No framework, no build step, works from file://
    ============================================================ */
 (function () {
@@ -588,233 +588,6 @@
   }
 
   /* ============================================================
-     Quiz
-     ============================================================ */
-  var quiz = {
-    order: [],
-    picks: [],
-    idx: 0,
-    locked: false,
-    total: 0
-  };
-
-  function quizEls() {
-    return {
-      card: $("#quizCard"),
-      start: $("#quizStart"),
-      play: $("#quizPlay"),
-      end: $("#quizEnd"),
-      ticks: $("#quizTicks"),
-      count: $("#quizCount"),
-      q: $("#quizQuestion"),
-      options: $("#quizOptions"),
-      feedback: $("#quizFeedback"),
-      next: $("#quizNext"),
-      burst: $("#quizBurst"),
-      scoreValue: $("#scoreValue"),
-      scoreTotal: $("#scoreTotal"),
-      scoreLine: $("#scoreLine"),
-      scoreText: $("#scoreText"),
-      retry: $("#quizRetry")
-    };
-  }
-
-  function buildQuiz() {
-    var qs = bank();
-    quiz.total = qs.length;
-    quiz.order = qs.map(function (q, i) {
-      return { qi: i, opts: shuffle(q.options.map(function (_, k) { return k; })) };
-    });
-    quiz.picks = new Array(qs.length).fill(null);
-    quiz.idx = 0;
-    quiz.locked = false;
-  }
-
-  function paintTicks() {
-    var e = quizEls();
-    var qs = bank();
-    e.ticks.innerHTML = "";
-    for (var i = 0; i < quiz.total; i++) {
-      var tick = document.createElement("i");
-      var item = quiz.order[i];
-      var pick = quiz.picks[i];
-      if (pick != null) {
-        tick.className = pick === qs[item.qi].answer ? "is-right" : "is-wrong";
-      } else if (i === quiz.idx) {
-        tick.className = "is-now";
-      }
-      e.ticks.appendChild(tick);
-    }
-  }
-
-  function paintQuestion() {
-    var e = quizEls();
-    var qs = bank();
-    var item = quiz.order[quiz.idx];
-    var q = qs[item.qi];
-    var pick = quiz.picks[quiz.idx];
-
-    e.count.textContent = fmt(t("quiz.questionOf"), { n: quiz.idx + 1, total: quiz.total });
-    e.q.textContent = q.q;
-    e.options.innerHTML = "";
-    e.feedback.className = "quiz__feedback";
-    e.feedback.innerHTML = "";
-    e.next.hidden = true;
-
-    var keys = lang === "ar" ? ["أ", "ب", "ج", "د"] : ["A", "B", "C", "D"];
-
-    item.opts.forEach(function (optIdx, pos) {
-      var b = el("button", "opt");
-      b.type = "button";
-      b.setAttribute("data-opt", String(optIdx));
-      b.appendChild(el("span", "opt__key", esc(keys[pos])));
-      b.appendChild(el("span", "opt__text", esc(q.options[optIdx])));
-      b.appendChild(el("span", "opt__mark"));
-      b.addEventListener("click", function () { answer(optIdx, b); });
-      e.options.appendChild(b);
-    });
-
-    quiz.locked = false;
-    if (pick != null) revealAnswer(pick, true);
-    paintTicks();
-  }
-
-  function revealAnswer(pick, instant) {
-    var e = quizEls();
-    var qs = bank();
-    var q = qs[quiz.order[quiz.idx].qi];
-    var buttons = $$(".opt", e.options);
-
-    buttons.forEach(function (b) {
-      var optIdx = Number(b.getAttribute("data-opt"));
-      b.disabled = true;
-      if (optIdx === q.answer) {
-        b.classList.add("is-correct");
-        $(".opt__mark", b).innerHTML = CHECK_SVG;
-      } else if (optIdx === pick) {
-        b.classList.add("is-wrong");
-        $(".opt__mark", b).innerHTML = CROSS_SVG;
-      } else {
-        b.classList.add("is-dim");
-      }
-    });
-
-    var ok = pick === q.answer;
-    var lines = t("quiz.correctLines");
-    var head = ok
-      ? esc(lines[Math.floor(Math.random() * lines.length)])
-      : esc(t("quiz.wrongLine")) + ": " + esc(q.options[q.answer]);
-    e.feedback.className = "quiz__feedback is-on" + (ok ? "" : " is-wrong");
-    e.feedback.innerHTML =
-      "<strong>" + head + "</strong>" +
-      '<span class="note">' + esc(q.note) + "</span>";
-
-    e.next.hidden = false;
-    e.next.textContent = quiz.idx === quiz.total - 1 ? t("quiz.finish") : t("quiz.next");
-    quiz.locked = true;
-
-    if (!instant) {
-      chime(ok ? "ok" : "bad");
-      if (ok) celebrate(buttons.filter(function (b) {
-        return Number(b.getAttribute("data-opt")) === q.answer;
-      })[0]);
-    }
-    paintTicks();
-  }
-
-  function answer(optIdx, btn) {
-    if (quiz.locked) return;
-    var qs = bank();
-    var q = qs[quiz.order[quiz.idx].qi];
-    quiz.picks[quiz.idx] = optIdx;
-    revealAnswer(optIdx, false);
-  }
-
-  function celebrate(target) {
-    var burst = quizEls().burst;
-    if (!burst || !target) return;
-    var cardRect = burst.getBoundingClientRect();
-    var r = target.getBoundingClientRect();
-    var cx = r.left - cardRect.left + r.width * 0.5;
-    var cy = r.top - cardRect.top + r.height * 0.5;
-    for (var i = 0; i < 16; i++) {
-      var s = el("span", "spark");
-      var ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
-      var dist = 60 + Math.random() * 90;
-      s.style.left = cx + "px";
-      s.style.top = cy + "px";
-      s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
-      s.style.setProperty("--dy", (Math.sin(ang) * dist - 20) + "px");
-      s.style.setProperty("--rot", Math.round(Math.random() * 360) + "deg");
-      s.style.animationDelay = Math.round(Math.random() * 90) + "ms";
-      burst.appendChild(s);
-      (function (node) {
-        setTimeout(function () { node.remove(); }, 1200);
-      })(s);
-    }
-  }
-
-  function renderScore() {
-    var e = quizEls();
-    var score = 0;
-    var qs = bank();
-    quiz.picks.forEach(function (p, i) {
-      var item = quiz.order[i];
-      if (p != null && item && qs[item.qi] && p === qs[item.qi].answer) score++;
-    });
-    e.scoreValue.textContent = String(score);
-    e.scoreTotal.textContent = "/" + quiz.total;
-    e.scoreLine.textContent = fmt(t("quiz.scoreLine"), { score: score, total: quiz.total });
-    var tier = t("quiz.tiers").filter(function (x) { return score >= x.min; })[0];
-    e.scoreText.textContent = tier ? tier.text : "";
-    return score;
-  }
-
-  function nextQuestion() {
-    var e = quizEls();
-    if (quiz.idx < quiz.total - 1) {
-      quiz.idx++;
-      paintQuestion();
-      return;
-    }
-    e.play.hidden = true;
-    e.end.hidden = false;
-    renderScore();
-  }
-
-  function initQuiz() {
-    var e = quizEls();
-    if (!e.card) return;
-
-    $("#quizStartBtn").addEventListener("click", function () {
-      buildQuiz();
-      e.start.hidden = true;
-      e.end.hidden = true;
-      e.play.hidden = false;
-      paintQuestion();
-      var c = getCtx();
-      if (c && c.state === "suspended") c.resume();
-    });
-
-    e.next.addEventListener("click", nextQuestion);
-
-    e.retry.addEventListener("click", function () {
-      buildQuiz();
-      e.end.hidden = true;
-      e.play.hidden = false;
-      paintQuestion();
-    });
-  }
-
-  function resetQuizView() {
-    var e = quizEls();
-    if (!e.card) return;
-    e.start.hidden = false;
-    e.play.hidden = true;
-    e.end.hidden = true;
-  }
-
-  /* ============================================================
      Booking
      ============================================================ */
   var book = { day: 0, slot: null, values: {} };
@@ -1050,26 +823,8 @@
   function initLang() {
     $("#langBtn").addEventListener("click", function () {
       collectForm();
-      var e = quizEls();
-      var inPlay = e.card && !e.start.hidden && !e.play.hidden;
-      var onEnd = e.card && !e.end.hidden;
-
       lang = lang === "ar" ? "en" : "ar";
       renderAll();
-
-      if (inPlay) {
-        e.start.hidden = true;
-        e.play.hidden = false;
-        e.end.hidden = true;
-        paintQuestion();
-      } else if (onEnd) {
-        e.start.hidden = true;
-        e.play.hidden = true;
-        e.end.hidden = false;
-        renderScore();
-      } else {
-        resetQuizView();
-      }
     });
   }
 
@@ -1080,7 +835,6 @@
     initBars();
     initPortrait();
     initAudio();
-    initQuiz();
     initBooking();
     initTheme();
     initLang();
