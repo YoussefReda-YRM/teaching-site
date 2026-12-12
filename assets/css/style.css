@@ -92,7 +92,7 @@ body {
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.75;
-  padding-top: 30px;
+  padding-top: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -124,35 +124,10 @@ button { font: inherit; color: inherit; }
 }
 .container--narrow { max-width: 880px; }
 
-/* ---------- demo ribbon ---------- */
-.ribbon {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 30px;
-  background: #1A1714;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-.ribbon__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px rgba(233, 163, 63, 0.22);
-}
-
 /* ---------- nav ---------- */
 .nav {
   position: fixed;
-  inset-block-start: 30px;
+  inset-block-start: 0;
   inset-inline: 0;
   z-index: 100;
   padding: 10px 12px;
@@ -191,6 +166,16 @@ button { font: inherit; color: inherit; }
   color: #fff;
   background: var(--accent);
   box-shadow: var(--shadow-sm);
+}
+
+.brand__mark--photo {
+  display: block;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  object-position: center 18%;
+  background: #EFE6DA;
 }
 
 .brand__text {
@@ -1071,7 +1056,17 @@ button { font: inherit; color: inherit; }
 /* ---------- small handsets ---------- */
 @media (max-width: 389px) {
   :root { --pad: 16px; }
-  .brand__text { display: none; }
+  .brand__mark--photo {
+  display: block;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  object-position: center 18%;
+  background: #EFE6DA;
+}
+
+.brand__text { display: none; }
   .hero { padding: 84px 0 44px; }
   .hero__title { font-size: 28px; }
   .hero__cta .btn { flex: 1 1 100%; }

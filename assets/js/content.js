@@ -1,5 +1,5 @@
 /* All copy for the site, in Egyptian Arabic and English.
-   Nothing here is a real number, price or testimonial: this is a design demo. */
+   Nothing here is a real number, price or testimonial. */
 
 window.SITE = {
   ar: {
@@ -28,7 +28,7 @@ window.SITE = {
       ctaPrimary: "احجز حصتك الأولى",
       chips: ["الصف الأول الثانوي", "الصف الثاني الثانوي", "أساسيات البرمجة"],
       card: {
-        badge: "صورة مؤقتة",
+        badge: "الصورة مش متاحة",
         play: "اسمع التعريف",
         playing: "بيتكلم...",
         pause: "وقّف",
@@ -226,10 +226,9 @@ window.SITE = {
     footer: {
       name: "يوسف رضا",
       role: "مدرّس برمجة وذكاء اصطناعي",
-      note: "نسخة تجريبية للتصميم. المحتوى نماذج، والمواعيد والأسعار بتتحط قبل النشر."
+      note: "برمجة وذكاء اصطناعي للصف الأول والثاني الثانوي، والحجز والاستفسارات على واتساب."
     },
 
-    ribbon: "نسخة تجريبية للتصميم · المحتوى نماذج",
 
     waBooking: "https://wa.me/201143974468?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D9%85%D9%87%D9%86%D8%AF%D8%B3+%D9%8A%D9%88%D8%B3%D9%81%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%AD%D8%B5%D8%A9+%D8%A8%D8%B1%D9%85%D8%AC%D8%A9.+%D9%85%D9%85%D9%83%D9%86+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F"
   },
@@ -260,7 +259,7 @@ window.SITE = {
       ctaPrimary: "Book your first session",
       chips: ["First secondary", "Second secondary", "Programming basics"],
       card: {
-        badge: "Placeholder portrait",
+        badge: "Photo not available",
         play: "Hear the intro",
         playing: "Speaking...",
         pause: "Pause",
@@ -458,10 +457,9 @@ window.SITE = {
     footer: {
       name: "Youssef Reda",
       role: "Programming and AI teacher",
-      note: "Design demo. The content is sample copy, and times and prices are added before launch."
+      note: "Programming and AI for first and second secondary students. Bookings and questions on WhatsApp."
     },
 
-    ribbon: "Design demo · sample content",
 
     waBooking: "https://wa.me/201143974468?text=Hello+Eng.+Youssef%2C+I+would+like+to+book+a+programming+session.+Could+you+tell+me+the+available+times%3F"
   }

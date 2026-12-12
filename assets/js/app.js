@@ -1,6 +1,6 @@
 /* ============================================================
    App logic: language, hero audio + level bars, parallax,
-   booking demo.
+   booking.
    No framework, no build step, works from file://
    ============================================================ */
 (function () {
