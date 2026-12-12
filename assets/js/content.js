@@ -60,7 +60,7 @@ window.SITE = {
         {
           tag: "منهج المدرسة",
           title: "الصف الثاني الثانوي",
-          text: "المنهج كامل بترتيبه، من المتغيرات لحد المصفوفات ومبادئ الـ AI، مع اختبار قصير بعد كل درس.",
+          text: "المنهج كامل بترتيب الكتاب، مع تمرين واختبار على كل درس.",
           meta: "تانية ثانوي"
         }
       ]
@@ -299,7 +299,7 @@ window.SITE = {
         {
           tag: "School curriculum",
           title: "Second secondary",
-          text: "The full curriculum in order, from variables to arrays and AI basics, with a short test after every lesson.",
+          text: "The full curriculum in the book's order, with an exercise and a test on every lesson.",
           meta: "Second secondary"
         }
       ]
