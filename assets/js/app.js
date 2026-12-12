@@ -76,7 +76,7 @@
       var v = t(node.getAttribute("data-ph"));
       if (v) node.setAttribute("placeholder", v);
     });
-    $$(".brand__mark").forEach(function (n) { n.textContent = t("hero.card.monogram"); });
+    $$(".brand__mark:not(.brand__mark--photo)").forEach(function (n) { n.textContent = t("hero.card.monogram"); });
     document.title = lang === "ar"
       ? "يوسف رضا · مدرّس برمجة وذكاء اصطناعي"
       : "Youssef Reda · Programming and AI teacher";
@@ -813,8 +813,7 @@
     if (b) b.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("menu-open");
     try { history.pushState({ menu: 1 }, ""); } catch (e) {}
-    var first = m.querySelector("a");
-    if (first) first.focus({ preventScroll: true });
+    m.focus({ preventScroll: true });
   }
 
   function closeMenu(fromPop) {

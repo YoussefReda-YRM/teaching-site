@@ -1178,6 +1178,7 @@ html[dir="rtl"] .side-menu {
   transform: translateX(102%);
 }
 .side-menu.is-open { transform: translateX(0); visibility: visible; }
+.side-menu:focus { outline: none; }
 html[dir="rtl"] .side-menu.is-open { transform: translateX(0); }
 
 .side-menu__head {
@@ -1224,6 +1225,11 @@ html[dir="rtl"] .side-menu.is-open { transform: translateX(0); }
 html[dir="rtl"] .side-menu__list a.is-active { box-shadow: inset -3px 0 0 var(--accent); }
 
 html.menu-open, html.menu-open body { overflow: hidden; }
+/* while the sheet is open its own close button is the only one,
+   and the floating header does not show through the scrim */
+html.menu-open .menu-btn { opacity: 0; visibility: hidden; }
+html.menu-open .nav { visibility: hidden; }
+html.menu-open .side-menu { visibility: visible; }
 
 /* empty copy nodes collapse instead of leaving a gap */
 .lead:empty, .track p:empty, .footer__note:empty { display: none; }
