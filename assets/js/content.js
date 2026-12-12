@@ -172,10 +172,6 @@ window.SITE = {
           a: "الاتنين، بس الأولوية للفهم. اللي فاهم الأساسيات بيحل الامتحان، وبيعرف يكمّل لوحده بعدها."
         },
         {
-          q: "الطالب محتاج إيه؟",
-          a: "لابتوب أو كمبيوتر يقدر يشغّل عليه Python، ونت. مفيش برامج محتاجة تشتريها."
-        },
-        {
           q: "إزاي أعرف إنه بيتقدم؟",
           a: "بتبعتلك متابعة بسيطة كل فترة: إيه اللي خده، وإيه اللي لسه محتاج تمرين فيه."
         },
@@ -409,10 +405,6 @@ window.SITE = {
         {
           q: "Does this help with the exam or with work later?",
           a: "Both, but understanding comes first. A student who understands the basics can handle the exam, and can keep going alone afterwards."
-        },
-        {
-          q: "What does the student need?",
-          a: "A laptop or computer that can run Python, and an internet connection. No software to buy."
         },
         {
           q: "How do I know he is improving?",
