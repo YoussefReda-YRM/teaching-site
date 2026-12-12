@@ -194,16 +194,6 @@
 
       <div class="booking reveal" id="bookingCard">
         <form class="booking__form" id="bookingForm" novalidate>
-          <div class="field field--wide">
-            <span class="field__label" data-t="booking.dayLabel">اليوم</span>
-            <div class="days" id="dayList" role="group"></div>
-          </div>
-
-          <div class="field field--wide">
-            <span class="field__label" data-t="booking.timeLabel">الوقت</span>
-            <div class="slots" id="slotList" role="group"></div>
-          </div>
-
           <div class="field">
             <label class="field__label" for="studentName" data-t="booking.nameLabel">اسم الطالب</label>
             <input class="input" id="studentName" name="name" type="text" autocomplete="name" data-ph="booking.namePlaceholder" />
@@ -215,13 +205,8 @@
           </div>
 
           <div class="field">
-            <label class="field__label" for="subjectSelect" data-t="booking.subjectLabel">المادة</label>
-            <select class="input" id="subjectSelect" name="subject"></select>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="levelSelect" data-t="booking.levelLabel">المستوى</label>
-            <select class="input" id="levelSelect" name="level"></select>
+            <span class="field__label" data-t="booking.subjectLabel">المادة</span>
+            <p class="field__fixed" id="subjectValue" data-t="booking.subjectValue">أساسيات البرمجة</p>
           </div>
 
           <div class="field field--wide">

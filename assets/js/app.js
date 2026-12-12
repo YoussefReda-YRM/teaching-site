@@ -590,64 +590,7 @@
   /* ============================================================
      Booking
      ============================================================ */
-  var book = { day: 0, slot: null, values: {} };
-
-  function dayLabels() {
-    var out = [];
-    var now = new Date();
-    var wd = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { weekday: "long" });
-    var dm = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { day: "numeric", month: "short" });
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      out.push({ wd: wd.format(d), dm: dm.format(d), date: d });
-    }
-    return out;
-  }
-
-  function slotTaken(dayIdx, slotIdx) {
-    return (dayIdx * 3 + slotIdx) % 5 === 0;
-  }
-
-  function renderDays() {
-    var wrap = $("#dayList");
-    wrap.innerHTML = "";
-    wrap.setAttribute("aria-label", t("booking.dayLabel"));
-    dayLabels().forEach(function (d, i) {
-      var b = el("button", "day" + (book.day === i ? " is-on" : ""));
-      b.type = "button";
-      b.setAttribute("aria-pressed", book.day === i ? "true" : "false");
-      b.appendChild(el("span", null, esc(d.wd)));
-      b.appendChild(el("strong", null, esc(d.dm)));
-      b.addEventListener("click", function () {
-        book.day = i;
-        if (book.slot != null && slotTaken(i, book.slot)) book.slot = null;
-        renderDays();
-        renderSlots();
-      });
-      wrap.appendChild(b);
-    });
-  }
-
-  function renderSlots() {
-    var wrap = $("#slotList");
-    wrap.innerHTML = "";
-    wrap.setAttribute("aria-label", t("booking.timeLabel"));
-    t("booking.slots").forEach(function (label, i) {
-      var taken = slotTaken(book.day, i);
-      var b = el("button", "slot" + (book.slot === i ? " is-on" : ""));
-      b.type = "button";
-      b.textContent = taken ? label + " · " + t("booking.unavailable") : label;
-      b.disabled = taken;
-      b.setAttribute("aria-pressed", book.slot === i ? "true" : "false");
-      if (!taken) {
-        b.addEventListener("click", function () {
-          book.slot = i;
-          renderSlots();
-        });
-      }
-      wrap.appendChild(b);
-    });
-  }
+  var book = { values: {} };
 
   function fillSelect(sel, items, current) {
     sel.innerHTML = "";
@@ -661,8 +604,6 @@
   }
 
   function renderForm() {
-    fillSelect($("#subjectSelect"), t("booking.subjects"), book.values.subject);
-    fillSelect($("#levelSelect"), t("booking.levels"), book.values.level);
     var n = $("#studentName");
     var p = $("#studentPhone");
     var note = $("#studentNote");
@@ -675,28 +616,21 @@
     book.values.name = $("#studentName").value.trim();
     book.values.phone = $("#studentPhone").value.trim();
     book.values.note = $("#studentNote").value.trim();
-    book.values.subject = $("#subjectSelect").selectedIndex;
-    book.values.level = $("#levelSelect").selectedIndex;
   }
 
   function renderBooking() {
-    renderDays();
-    renderSlots();
     renderForm();
   }
 
   function renderDemoSummary() {
     var list = $("#demoSummary");
-    if (!list || book.slot == null) return;
-    var days = dayLabels();
+    if (!list || !book.values.name) return;
     var rows = [
-      [t("booking.dayLabel"), days[book.day].wd + " · " + days[book.day].dm],
-      [t("booking.timeLabel"), t("booking.slots")[book.slot]],
-      [t("booking.subjectLabel"), t("booking.subjects")[book.values.subject]],
-      [t("booking.levelLabel"), t("booking.levels")[book.values.level]],
+      [t("booking.subjectLabel"), t("booking.subjects")[0]],
       [t("booking.nameLabel"), book.values.name],
       [t("booking.phoneLabel"), book.values.phone]
     ];
+    if (book.values.note) rows.push([t("booking.noteMsg"), book.values.note]);
     list.innerHTML = "";
     rows.forEach(function (r) {
       var li = el("li");
@@ -707,15 +641,11 @@
   }
 
   function bookingMessage() {
-    var days = dayLabels();
     var lines = [t("booking.waIntro")];
-    lines.push(t("booking.dayLabel") + ": " + days[book.day].wd + " · " + days[book.day].dm);
-    lines.push(t("booking.timeLabel") + ": " + t("booking.slots")[book.slot]);
-    lines.push(t("booking.subjectLabel") + ": " + t("booking.subjects")[book.values.subject]);
-    lines.push(t("booking.levelLabel") + ": " + t("booking.levels")[book.values.level]);
+    lines.push(t("booking.subjectLabel") + ": " + t("booking.subjects")[0]);
     lines.push(t("booking.nameLabel") + ": " + book.values.name);
     lines.push(t("booking.phoneLabel") + ": " + book.values.phone);
-    if (book.values.note) lines.push(t("booking.noteLabel") + ": " + book.values.note);
+    if (book.values.note) lines.push(t("booking.noteMsg") + ": " + book.values.note);
     return lines.join("\n");
   }
 
@@ -728,7 +658,7 @@
       ev.preventDefault();
       collectForm();
       var problems = [];
-      if (book.slot == null || !book.values.name || !book.values.phone) {
+      if (!book.values.name || !book.values.phone) {
         problems.push(t("booking.errorEmpty"));
       } else if (!/^01\d{9}$/.test(book.values.phone)) {
         problems.push(t("booking.errorPhone"));
@@ -751,7 +681,6 @@
     });
 
     $("#bookingAgain").addEventListener("click", function () {
-      book.slot = null;
       book.values = {};
       $("#bookingDemo").hidden = true;
       form.hidden = false;
