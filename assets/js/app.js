@@ -118,38 +118,6 @@
     });
   }
 
-  function renderCourses() {
-    var wrap = $("#coursesList");
-    if (!wrap) return;
-    wrap.innerHTML = "";
-    var facts = t("courses.facts");
-    t("courses.items").forEach(function (c) {
-      var card = el("article", "course reveal");
-      card.appendChild(el("span", "course__tag", esc(c.tag)));
-      card.appendChild(el("h3", null, esc(c.title)));
-      card.appendChild(el("p", null, esc(c.text)));
-      var list = el("ul", "course__facts");
-      [
-        [facts.lectures, c.facts.lectures],
-        [facts.duration, c.facts.duration],
-        [facts.price, c.facts.price],
-        [facts.language, c.facts.language]
-      ].forEach(function (row) {
-        var li = el("li");
-        li.appendChild(el("span", null, esc(row[0])));
-        var strong = el("strong", null, esc(row[1]));
-        if (row[1] === t("courses.pending")) strong.className = "is-pending";
-        li.appendChild(strong);
-        list.appendChild(li);
-      });
-      card.appendChild(list);
-      var a = el("a", "course__cta", esc(t("courses.cta")) + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
-      a.href = "#booking";
-      card.appendChild(a);
-      wrap.appendChild(card);
-    });
-  }
-
   function renderAbout() {
     var ul = $("#aboutFacts");
     if (!ul) return;
@@ -714,7 +682,6 @@
     renderMenu();
     renderHero();
     renderTracks();
-    renderCourses();
     renderSession();
     renderAbout();
     renderOutcomes();
