@@ -12,7 +12,6 @@ window.SITE = {
       brand: "يوسف رضا",
       links: [
         { href: "#tracks", label: "المسارات" },
-        { href: "#courses", label: "الكورسات" },
         { href: "#quiz", label: "الأسئلة" },
         { href: "#about", label: "عني" },
         { href: "#faq", label: "للأهل" },
@@ -70,40 +69,6 @@ window.SITE = {
       ]
     },
 
-    courses: {
-      eyebrow: "الكورسات",
-      title: "الكورسات",
-      lead: "كل كورس مرتب على دروس، وكل درس وراه تمرين واختبار قصير. الأرقام والسعر بيتحددوا قبل النشر، فمكانهم هنا فاضي على قصد.",
-      pending: "بيتحدد",
-      facts: {
-        lectures: "المحاضرات",
-        duration: "المدة",
-        price: "السعر",
-        language: "اللغة",
-        arabic: "عربي"
-      },
-      cta: "اعرف التفاصيل",
-      items: [
-        {
-          tag: "تأسيس",
-          title: "أساسيات البرمجة",
-          text: "للي بيبدأ من الصفر: المتغيرات، الشروط، الحلقات، الدوال، والمصفوفات.",
-          facts: { lectures: "بيتحدد", duration: "بيتحدد", price: "بيتحدد", language: "عربي" }
-        },
-        {
-          tag: "أولى ثانوي",
-          title: "منهج البرمجة · الصف الأول الثانوي",
-          text: "المنهج كامل بترتيب الكتاب، مع تمرين واختبار على كل درس.",
-          facts: { lectures: "بيتحدد", duration: "بيتحدد", price: "بيتحدد", language: "عربي" }
-        },
-        {
-          tag: "تانية ثانوي",
-          title: "منهج البرمجة · الصف الثاني الثانوي",
-          text: "المنهج كامل بترتيب الكتاب، مع تمرين واختبار على كل درس.",
-          facts: { lectures: "بيتحدد", duration: "بيتحدد", price: "بيتحدد", language: "عربي" }
-        }
-      ]
-    },
 
     about: {
       eyebrow: "عني",
@@ -264,7 +229,6 @@ window.SITE = {
       brand: "Youssef Reda",
       links: [
         { href: "#tracks", label: "Tracks" },
-        { href: "#courses", label: "Courses" },
         { href: "#quiz", label: "Quizzes" },
         { href: "#about", label: "About" },
         { href: "#faq", label: "Parents" },
@@ -322,40 +286,6 @@ window.SITE = {
       ]
     },
 
-    courses: {
-      eyebrow: "Courses",
-      title: "Courses",
-      lead: "Each course is built from lessons, and every lesson has an exercise and a short test. Numbers and price are set before launch, so their place here is deliberately empty.",
-      pending: "To be set",
-      facts: {
-        lectures: "Lectures",
-        duration: "Duration",
-        price: "Price",
-        language: "Language",
-        arabic: "Arabic"
-      },
-      cta: "See details",
-      items: [
-        {
-          tag: "Foundation",
-          title: "Programming basics",
-          text: "For a student starting from zero: variables, conditions, loops, functions and arrays.",
-          facts: { lectures: "To be set", duration: "To be set", price: "To be set", language: "Arabic" }
-        },
-        {
-          tag: "First secondary",
-          title: "Programming curriculum · First secondary",
-          text: "The full curriculum in the book's order, with an exercise and a test on every lesson.",
-          facts: { lectures: "To be set", duration: "To be set", price: "To be set", language: "Arabic" }
-        },
-        {
-          tag: "Second secondary",
-          title: "Programming curriculum · Second secondary",
-          text: "The full curriculum in the book's order, with an exercise and a test on every lesson.",
-          facts: { lectures: "To be set", duration: "To be set", price: "To be set", language: "Arabic" }
-        }
-      ]
-    },
 
     about: {
       eyebrow: "About",
