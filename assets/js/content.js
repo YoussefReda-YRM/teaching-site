@@ -86,17 +86,16 @@ window.SITE = {
       eyebrow: "بنك الأسئلة",
       title: "اختبر نفسك في كل درس",
       lead: "40 سؤال اختيار من متعدد على كل درس من دروس المنهج، بتصحيح فوري ونتيجة في آخر الاختبار.",
-      grade2: {
+      open: "شوف كل الدروس",
+      bac2: {
         badge: "الصف الثاني بكالوريا",
-        title: "بنك أسئلة الصف الثاني بكالوريا",
-        meta: "14 درس · 560 سؤال",
-        note: "كل الأسئلة اللي على الموقع دي على منهج الصف الثاني بكالوريا، من كتاب التقييمات وكتاب الشرح، مقسّمة على 4 وحدات و14 درس."
+        title: "منهج الصف الثاني بكالوريا",
+        note: "14 درس · 560 سؤال على المنهج كامل"
       },
-      grade1: {
+      bac1: {
         badge: "الصف الأول بكالوريا",
-        title: "بنك أسئلة الصف الأول بكالوريا",
-        meta: "قريبًا",
-        note: "قسم منفصل لأسئلة سنة أولى بكالوريا، هينزل هنا لوحده أول ما يبقى جاهز."
+        title: "منهج الصف الأول بكالوريا",
+        note: "لسه مفيش أسئلة اتضافت"
       }
     },
 
@@ -303,17 +302,16 @@ window.SITE = {
       eyebrow: "Question bank",
       title: "Test yourself on every lesson",
       lead: "Forty multiple-choice questions on each lesson of the curriculum, marked instantly, with a score at the end.",
-      grade2: {
+      open: "See all lessons",
+      bac2: {
         badge: "Second year · Baccalaureate",
-        title: "Second-year Baccalaureate question bank",
-        meta: "14 lessons · 560 questions",
-        note: "Every question on this site follows the second-year Baccalaureate curriculum, taken from the official assessments and explanation books, split into 4 units and 14 lessons."
+        title: "Second-year Baccalaureate curriculum",
+        note: "14 lessons · 560 questions across the whole curriculum"
       },
-      grade1: {
+      bac1: {
         badge: "First year · Baccalaureate",
-        title: "First-year Baccalaureate question bank",
-        meta: "Coming soon",
-        note: "A separate section for first-year Baccalaureate questions, added here as soon as it is ready."
+        title: "First-year Baccalaureate curriculum",
+        note: "No questions added yet"
       }
     },
 
