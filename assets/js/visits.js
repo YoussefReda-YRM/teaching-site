@@ -1,11 +1,12 @@
 /* ============================================================
-   Visitor counter.
-   Public number, no cookies, no backend, no cost:
-   the count is kept by abacus.jasoncameron.dev (an open-source
-   CountAPI-style worker) and any visitor can read it.
-   One increment per browser session; later loads only read.
-   If the service is unreachable the pill stays hidden, so a
-   failed request never shows a broken number.
+   Visitor counter — a public badge at the top of the home page.
+   The number is kept by abacus.jasoncameron.dev (an open-source
+   CountAPI-style worker): no cookies, no backend, no cost, and
+   any visitor can read it.
+   One increment per browser session (30 minutes); later loads
+   only read the number. If the service is unreachable the badge
+   stays hidden, so a failed request never shows a broken or
+   invented number.
    ============================================================ */
 (function () {
   "use strict";
@@ -24,23 +25,30 @@
 
   var EYE = '<svg class="visit-stat__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.2 12S5.6 5.9 12 5.9 21.8 12 21.8 12 18.4 18.1 12 18.1 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.9"/></svg>';
 
+  /* Styled for the hero surface, which is dark in both themes. */
   var CSS = [
     ".visit-stat{",
-    "  display:inline-flex; align-items:center; gap:8px; align-self:flex-start;",
-    "  padding:8px 14px; border:1px solid var(--line); border-radius:var(--pill);",
-    "  background:var(--card); box-shadow:var(--shadow-xs);",
-    "  font-family:var(--font); font-size:12.5px; line-height:1; color:var(--ink-2);",
-    "  opacity:0; transform:translateY(4px);",
+    "  display:flex; align-items:center; gap:10px; width:-moz-fit-content; width:fit-content; max-width:100%;",
+    "  margin:0 0 18px; padding:10px 18px;",
+    "  border:1px solid rgba(233,163,63,.42); border-radius:var(--pill);",
+    "  background:rgba(233,163,63,.14);",
+    "  box-shadow:0 16px 34px -22px rgba(233,163,63,.95), inset 0 1px 0 rgba(255,255,255,.07);",
+    "  font-family:var(--font); font-size:13px; font-weight:600; line-height:1;",
+    "  color:rgba(255,255,255,.9);",
+    "  opacity:0; transform:translateY(5px);",
     "  transition:opacity .5s var(--ease), transform .5s var(--ease);",
     "}",
     ".visit-stat.is-ready{ opacity:1; transform:none; }",
-    ".visit-stat__ico{ width:15px; height:15px; flex:0 0 auto; color:var(--accent); }",
-    ".visit-stat__label{ white-space:nowrap; padding-inline-end:8px; border-inline-end:1px solid var(--line); }",
+    ".visit-stat__ico{ width:17px; height:17px; flex:0 0 auto; color:var(--gold); }",
+    ".visit-stat__label{ white-space:nowrap; padding-inline-end:11px; border-inline-end:1px solid rgba(233,163,63,.36); }",
     ".visit-stat__num{",
-    "  font-size:13.5px; font-weight:700; color:var(--ink);",
-    "  font-variant-numeric:tabular-nums; unicode-bidi:isolate;",
+    "  font-size:19px; font-weight:700; color:var(--gold);",
+    "  font-variant-numeric:tabular-nums; unicode-bidi:isolate; letter-spacing:.01em;",
     "}",
-    "@media (min-width: 620px){ .visit-stat{ align-self:center; } }",
+    "@media (max-width: 389px){",
+    "  .visit-stat{ padding:9px 15px; margin-bottom:16px; gap:9px; }",
+    "  .visit-stat__num{ font-size:18px; }",
+    "}",
     "@media (prefers-reduced-motion: reduce){",
     "  .visit-stat{ transition:none; transform:none; }",
     "}"
@@ -116,9 +124,12 @@
     paint(v);
   }
 
-  function boot() {
-    var footer = document.querySelector(".footer__inner");
-    if (!footer || footer.querySelector(".visit-stat")) return;
+  /* ---------- where it lives: top of the hero ---------- */
+  function mount() {
+    if (document.querySelector(".visit-stat")) return null;
+
+    var copyBlock = document.querySelector(".hero .hero__copy") || document.querySelector(".hero__copy");
+    var fallback = document.querySelector(".hero > .container") || document.querySelector(".footer__inner");
 
     var style = document.createElement("style");
     style.id = "visitStatStyles";
@@ -130,8 +141,20 @@
     node.innerHTML = EYE + '<span class="visit-stat__label"></span><strong class="visit-stat__num" dir="ltr"></strong>';
     labelEl = node.querySelector(".visit-stat__label");
     numEl = node.querySelector(".visit-stat__num");
-    footer.appendChild(node);
     paintLabels();
+
+    if (copyBlock) {
+      copyBlock.insertBefore(node, copyBlock.firstElementChild);
+    } else if (fallback) {
+      fallback.insertBefore(node, fallback.firstElementChild);
+    } else {
+      document.body.appendChild(node);
+    }
+    return node;
+  }
+
+  function boot() {
+    if (!mount()) return;
 
     /* the site switches language by rewriting <html lang>, so follow it */
     if (window.MutationObserver) {
