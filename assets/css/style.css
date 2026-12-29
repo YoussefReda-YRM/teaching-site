@@ -1117,6 +1117,70 @@ html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3 { line-height: 1.2; l
 .qz-item__meta { grid-area: meta; font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
 .qz-item__go { color: var(--accent); font-weight: 700; }
 
+/* grade card that holds the question bank of one school year */
+.grade {
+  padding: 18px 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--card-2);
+  box-shadow: var(--shadow-sm);
+}
+.grade + .grade { margin-top: 14px; }
+.grade__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+}
+.grade__id { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.grade__badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.grade__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; }
+.grade__meta {
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 4px 11px;
+  border-radius: var(--pill);
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.grade__note { margin: 10px 0 16px; max-width: 62ch; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+.grade--soon { border-style: dashed; background: transparent; box-shadow: none; }
+.grade--soon .grade__badge { background: var(--line-soft); color: var(--ink-3); }
+.grade__badge--soon { background: var(--line-soft); color: var(--ink-3); }
+.grade__meta--soon { background: var(--line-soft); color: var(--ink-3); }
+.grade--soon .grade__note { margin-bottom: 0; }
+@media (min-width: 720px) {
+  .grade { padding: 22px 22px 24px; }
+  .grade__title { font-size: 20px; }
+}
+
+/* "you stopped here" chip on a lesson card */
+.qz-item__resume {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.qz-item__link.is-resumed { border-color: var(--accent-line); }
+
 /* ===== mobile menu ===== */
 .menu-btn {
   display: inline-grid;
