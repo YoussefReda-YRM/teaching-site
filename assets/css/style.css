@@ -1117,54 +1117,48 @@ html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3 { line-height: 1.2; l
 .qz-item__meta { grid-area: meta; font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
 .qz-item__go { color: var(--accent); font-weight: 700; }
 
-/* grade card that holds the question bank of one school year */
-.grade {
-  padding: 18px 16px 20px;
+/* one card per school year in the question bank */
+.grid--years { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 720px) { .grid--years { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.year-card {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 18px 18px 16px;
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
-  background: var(--card-2);
+  background: var(--card);
   box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
 }
-.grade + .grade { margin-top: 14px; }
-.grade__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px 12px;
-}
-.grade__id { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.grade__badge {
-  align-self: flex-start;
+.year-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent-line); }
+.year-card__badge {
+  justify-self: start;
   padding: 3px 10px;
   border-radius: var(--pill);
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
-.grade__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; }
-.grade__meta {
-  margin: 0;
-  margin-inline-start: auto;
-  padding: 4px 11px;
-  border-radius: var(--pill);
-  background: var(--teal-soft);
-  color: var(--teal);
-  font-size: 12px;
+.year-card__title { font-size: 17px; font-weight: 700; line-height: 1.5; }
+.year-card__note { font-size: 13px; color: var(--ink-2); }
+.year-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12.5px;
   font-weight: 700;
-  white-space: nowrap;
+  color: var(--accent);
 }
-.grade__note { margin: 10px 0 16px; max-width: 62ch; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
-.grade--soon { border-style: dashed; background: transparent; box-shadow: none; }
-.grade--soon .grade__badge { background: var(--line-soft); color: var(--ink-3); }
-.grade__badge--soon { background: var(--line-soft); color: var(--ink-3); }
-.grade__meta--soon { background: var(--line-soft); color: var(--ink-3); }
-.grade--soon .grade__note { margin-bottom: 0; }
-@media (min-width: 720px) {
-  .grade { padding: 22px 22px 24px; }
-  .grade__title { font-size: 20px; }
-}
+.year-card__go svg { width: 14px; height: 14px; }
+.year-card--soon { border-style: dashed; background: transparent; box-shadow: none; }
+.year-card--soon .year-card__badge { background: var(--line-soft); color: var(--ink-3); }
+.year-card--soon .year-card__note,
+.year-card--soon .year-card__go { color: var(--ink-3); }
 
 /* "you stopped here" chip on a lesson card */
 .qz-item__resume {
